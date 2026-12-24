@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+    <title>आई०जी०आर०एस० जांच आख्या ऐप</title>
+
+    <!-- PWA & Mobile Installability Meta Tags (Netlify Ready) -->
+    <meta name="theme-color" content="#1e3a8a">
+    <meta name="description" content="उत्तर प्रदेश IGRS जांच आख्या टाइपिंग, सेव और A4 PDF/JPG शेयरिंग मोबाइल वेब ऐप।">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="IGRS रिपोर्ट">
+
+    <!-- Inline SVG Favicon & Apple Touch Icon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%231e3a8a'/%3E%3Crect x='34' y='28' width='124' height='136' rx='12' fill='%23ffffff'/%3E%3Crect x='50' y='52' width='92' height='10' rx='5' fill='%231e3a8a'/%3E%3Crect x='50' y='78' width='92' height='7' rx='3.5' fill='%2394a3b8'/%3E%3Crect x='50' y='96' width='92' height='7' rx='3.5' fill='%2394a3b8'/%3E%3Crect x='50' y='114' width='68' height='7' rx='3.5' fill='%2394a3b8'/%3E%3Ctext x='96' y='152' font-family='Arial, sans-serif' font-size='22' font-weight='bold' text-anchor='middle' fill='%231e3a8a'%3EIGRS%3C/text%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%231e3a8a'/%3E%3Crect x='34' y='28' width='124' height='136' rx='12' fill='%23ffffff'/%3E%3Crect x='50' y='52' width='92' height='10' rx='5' fill='%231e3a8a'/%3E%3Crect x='50' y='78' width='92' height='7' rx='3.5' fill='%2394a3b8'/%3E%3Crect x='50' y='96' width='92' height='7' rx='3.5' fill='%2394a3b8'/%3E%3Crect x='50' y='114' width='68' height='7' rx='3.5' fill='%2394a3b8'/%3E%3Ctext x='96' y='152' font-family='Arial, sans-serif' font-size='22' font-weight='bold' text-anchor='middle' fill='%231e3a8a'%3EIGRS%3C/text%3E%3C/svg%3E">
+
+    <!-- Embedded Web App Manifest for Android Chrome "Install app" prompt -->
+    <link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22IGRS%20%E0%A4%9C%E0%A4%BE%E0%A4%82%E0%A4%9A%20%E0%A4%86%E0%A4%96%E0%A5%8D%E0%A4%AF%E0%A4%BE%20%E0%A4%90%E0%A4%AA%22%2C%22short_name%22%3A%22IGRS%20%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23f1f5f9%22%2C%22theme_color%22%3A%22%231e3a8a%22%2C%22orientation%22%3A%22portrait-primary%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%200%20192%20192%27%253E%253Crect%2520width%3D%27192%27%2520height%3D%27192%27%2520rx%3D%2736%27%2520fill%3D%27%25231e3a8a%27%2F%253E%253Crect%2520x%3D%2734%27%2520y%3D%2728%27%2520width%3D%27124%27%2520height%3D%27136%27%2520rx%3D%2712%27%2520fill%3D%27%2523ffffff%27%2F%253E%253Ctext%2520x%3D%2796%27%2520y%3D%27108%27%2520font-family%3D%27Arial%27%2520font-size%3D%2738%27%2520font-weight%3D%27bold%27%2520text-anchor%3D%27middle%27%2520fill%3D%27%25231e3a8a%27%253EIGRS%253C%2Ftext%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%2C%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%200%20512%20512%27%253E%253Crect%2520width%3D%27512%27%2520height%3D%27512%27%2520rx%3D%2796%27%2520fill%3D%27%25231e3a8a%27%2F%253E%253Crect%2520x%3D%2790%27%2520y%3D%2774%27%2520width%3D%27332%27%2520height%3D%27364%27%2520rx%3D%2732%27%2520fill%3D%27%2523ffffff%27%2F%253E%253Ctext%2520x%3D%27256%27%2520y%3D%27286%27%2520font-family%3D%27Arial%27%2520font-size%3D%2796%27%2520font-weight%3D%27bold%27%2520text-anchor%3D%27middle%27%2520fill%3D%27%25231e3a8a%27%253EIGRS%253C%2Ftext%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D">
+
+    <!-- Google Fonts: Noto Sans Devanagari -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- html2canvas & jsPDF for high-res JPG and PDF export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <!-- =======================================================
+         GOOGLE ADSENSE GLOBAL SCRIPT (जब अप्रूवल मिल जाए तो नीचे
+         दी गई लाइन को अनकमेंट करें और अपना ca-pub-XXXXXXX डालें)
+    ======================================================== -->
+    <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
+
+    <style>
+        /* Base Font Configuration */
+        body {
+            font-family: 'Noto Sans Devanagari', 'Nirmala UI', 'Mangal', sans-serif;
+            background-color: #f1f5f9;
+            color: #000000;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Official A4 Form Sheet */
+        .a4-sheet {
+            background: #ffffff;
+            width: 100%;
+            max-width: 210mm;
+            margin: 0 auto;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border-radius: 4px;
+            padding: 18px 16px;
+        }
+
+        @media (min-width: 768px) {
+            .a4-sheet {
+                padding: 14mm 14mm 12mm 14mm;
+                min-height: 297mm;
+            }
+        }
+
+        /* Official Crisp Table */
+        .igrs-table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+            border: 1.5px solid #000000;
+        }
+
+        .igrs-table td {
+            border: 1px solid #000000;
+            vertical-align: top;
+            padding: 4px 6px;
+            line-height: 1.55;
+            overflow: visible !important;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        /* Compact styling for Rows 01 to 07 WITHOUT clipping Hindi matras */
+        .compact-row td {
+            padding: 3px 6px !important;
+            overflow: visible !important;
+            height: auto !important;
+        }
+
+        .compact-row .col-sn {
+            font-size: 11.5px;
+            line-height: 1.5;
+            padding: 3px 2px !important;
+        }
+
+        .compact-row .col-label {
+            font-size: 11.5px;
+            line-height: 1.5;
+            padding: 3px 6px !important;
+        }
+
+        .compact-row .col-input {
+            padding: 2px 5px !important;
+        }
+
+        .col-sn {
+            width: 9%;
+            text-align: center;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .col-label {
+            width: 47%;
+            font-size: 13px;
+            line-height: 1.55;
+            font-weight: 500;
+        }
+
+        .col-input {
+            width: 44%;
+        }
+
+        /* Rich Text Editable Fields (Prevents Devanagari matra clipping) */
+        .rich-field {
+            width: 100%;
+            min-height: 1.6em;
+            height: auto;
+            overflow: visible;
+            border: 1px solid transparent;
+            background: transparent;
+            font-family: inherit;
+            font-size: 12px;
+            line-height: 1.55;
+            color: #000000;
+            outline: none;
+            border-radius: 3px;
+            padding: 3px 5px;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .rich-field:hover {
+            background-color: #f8fafc;
+            border-color: #cbd5e1;
+        }
+
+        .rich-field:focus {
+            background-color: #eff6ff;
+            border-color: #3b82f6;
+        }
+
+        .rich-field:empty::before {
+            content: attr(data-placeholder);
+            color: #94a3b8;
+            font-size: 11px;
+            pointer-events: none;
+        }
+
+        /* Large Summary Area (Row 08) */
+        .summary-editable {
+            min-height: 410px;
+            font-size: 14px;
+            line-height: 1.6;
+            padding: 6px 6px;
+            overflow: visible;
+        }
+
+        .summary-editable:empty::before {
+            font-size: 13.5px;
+        }
+
+        .header-input,
+        .footer-sig-input {
+            width: 100%;
+            height: auto;
+            min-height: 1.6em;
+            line-height: 1.6;
+            overflow: visible;
+            border: 1px solid transparent;
+            border-bottom: 1.5px dotted #475569;
+            background: transparent;
+            font-family: inherit;
+            color: #000000;
+            outline: none;
+            border-radius: 0;
+            padding: 4px 6px;
+            font-weight: 600;
+        }
+
+        .footer-sig-input {
+            border-bottom-color: transparent;
+            font-weight: 500;
+        }
+
+        .header-input:focus,
+        .footer-sig-input:focus {
+            border-bottom: 1.5px solid #2563eb;
+            background-color: #eff6ff;
+        }
+
+        /* Toolbar Buttons */
+        .fmt-btn {
+            min-width: 34px;
+            height: 34px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: #1e293b;
+            transition: all 0.12s ease;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .fmt-btn:hover { background: #f1f5f9; }
+        .fmt-btn:active {
+            background: #dbeafe;
+            border-color: #3b82f6;
+            color: #1d4ed8;
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Mobile Responsive Adjustments */
+        @media screen and (max-width: 600px) {
+            .a4-sheet {
+                padding: 12px 8px;
+                border-radius: 0;
+                box-shadow: none;
+            }
+            .compact-row .col-sn,
+            .compact-row .col-label {
+                font-size: 10.5px;
+                line-height: 1.45;
+                padding: 3px 3px !important;
+            }
+            .col-sn { width: 10%; }
+            .col-label { width: 45%; }
+            .col-input { width: 45%; }
+            .rich-field { font-size: 11.5px; }
+            .summary-editable { min-height: 350px; font-size: 13.5px; }
+        }
+
+        /* Toast Notification */
+        #toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background-color: #0f172a;
+            color: #ffffff;
+            padding: 10px 20px;
+            border-radius: 9999px;
+            font-size: 13.5px;
+            font-weight: 500;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+            z-index: 1000;
+            opacity: 0;
+            transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+            pointer-events: none;
+            white-space: nowrap;
+        }
+        #toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+        /* Ad Placeholder Styles (Print-Safe) */
+        .ad-slot {
+            width: 100%;
+            max-width: 210mm;
+            margin: 10px auto;
+            padding: 8px 12px;
+            background: #f8fafc;
+            border: 1.5px dashed #cbd5e1;
+            border-radius: 8px;
+            text-align: center;
+            color: #64748b;
+            font-size: 11px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 62px;
+        }
+        .ad-slot-label {
+            font-size: 9.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #94a3b8;
+            margin-bottom: 2px;
+            font-weight: 600;
+        }
+        .ads-hidden .ad-slot { display: none !important; }
+
+        /* Exact A4 Print Styles */
+        @page {
+            size: A4 portrait;
+            margin: 10mm 12mm;
+        }
+
+        @media print {
+            body {
+                background: #ffffff !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            .no-print,
+            .ad-slot { display: none !important; }
+
+            .a4-sheet {
+                box-shadow: none !important;
+                border-radius: 0 !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                max-width: 100% !important;
+                width: 100% !important;
+                min-height: auto !important;
+            }
+            .igrs-table { border: 1.5px solid #000000 !important; }
+            .igrs-table td {
+                border: 1px solid #000000 !important;
+                color: #000000 !important;
+                line-height: 1.55 !important;
+                overflow: visible !important;
+                height: auto !important;
+            }
+            .compact-row td {
+                padding: 3.5px 6px !important;
+                overflow: visible !important;
+                height: auto !important;
+            }
+            .compact-row .col-sn,
+            .compact-row .col-label {
+                font-size: 9.2pt !important;
+                line-height: 1.5 !important;
+            }
+            .rich-field {
+                border: none !important;
+                background: transparent !important;
+                padding: 2px 4px !important;
+                margin: 0 !important;
+                color: #000000 !important;
+                font-size: 9.5pt !important;
+                line-height: 1.55 !important;
+                overflow: visible !important;
+                height: auto !important;
+            }
+            .rich-field:empty::before { content: "" !important; }
+            .header-input,
+            .footer-sig-input {
+                border: none !important;
+                background: transparent !important;
+                padding: 2px 4px !important;
+                line-height: 1.6 !important;
+                overflow: visible !important;
+                height: auto !important;
+                min-height: 1.5em !important;
+            }
+            .header-input::placeholder,
+            .footer-sig-input::placeholder { color: transparent !important; }
+            .summary-editable {
+                min-height: 162mm !important;
+                font-size: 11pt !important;
+                line-height: 1.6 !important;
+                overflow: visible !important;
+            }
+        }
+    </style>
+</head>
+<body class="pb-12">
+
+    <!-- Collapsible Install & Netlify Help Banner (Hidden in Print) -->
+    <div id="install-banner" class="no-print bg-blue-50 border-b border-blue-200 text-blue-900 px-3 py-1.5 text-xs">
+        <div class="max-w-[210mm] mx-auto flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 flex-wrap">
+                <span>📲</span>
+                <span>मोबाइल ऐप की तरह इंस्टॉल करने के लिए Chrome से <strong>'Install app' / 'Add to Home screen'</strong> चुनें।</span>
+                <button type="button" onclick="toggleNetlifyHelp()" class="underline font-semibold text-blue-800 hover:text-blue-950 ml-1">Netlify पर अपलोड कैसे करें?</button>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" id="pwa-install-btn" onclick="triggerPWAInstall()" class="hidden px-2 py-0.5 bg-blue-800 text-white rounded font-semibold text-[11px]">इंस्टॉल करें</button>
+                <button type="button" onclick="document.getElementById('install-banner').style.display='none'" class="text-blue-700 hover:text-blue-950 font-bold px-1.5 py-0.5 rounded" aria-label="बंद करें">✕</button>
+            </div>
+        </div>
+        <!-- Collapsible Netlify Upload Steps -->
+        <div id="netlify-help-panel" class="hidden max-w-[210mm] mx-auto mt-2 p-2.5 bg-white rounded-lg border border-blue-200 text-[11.5px] text-slate-700 space-y-1">
+            <div class="font-bold text-blue-900">🚀 2 मिनट में Netlify पर लाइव करने के स्टेप्स:</div>
+            <ol class="list-decimal list-inside space-y-0.5">
+                <li>इस फाइल का नाम <code>index.html</code> रखें और इसे एक नए फोल्डर के अंदर सेव करें।</li>
+                <li>ब्राउज़र में <strong>app.netlify.com/drop</strong> खोलें।</li>
+                <li>उस फोल्डर को ड्रॉप/अपलोड करें—तुरंत आपको एक <code>https://...netlify.app</code> लिंक मिल जाएगा।</li>
+                <li>उस लिंक को मोबाइल Chrome में खोलें और <strong>'Install app'</strong> पर टैप करके होम स्क्रीन पर जोड़ लें।</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- Sticky Main Header & Formatting Toolbar (Hidden in Print) -->
+    <div class="no-print sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm mb-3">
+        <!-- Row 1: Action Buttons -->
+        <div class="max-w-[210mm] mx-auto px-2.5 py-2 flex flex-wrap items-center justify-between gap-1.5">
+            <div class="flex items-center gap-2">
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-blue-800 text-white font-bold text-xs shrink-0">IG</span>
+                <div>
+                    <h1 class="text-xs sm:text-sm font-bold text-slate-900 leading-tight">IGRS जांच आख्या</h1>
+                    <p id="save-status" class="text-[10.5px] text-emerald-600 font-medium leading-none">ऑटो-सेव चालू है</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-1 sm:gap-1.5 flex-wrap">
+                <button type="button" onclick="openClearModal()" class="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold rounded-lg border border-slate-300 flex items-center gap-1">
+                    <span>📄</span> <span>नई रिपोर्ट</span>
+                </button>
+                <button type="button" onclick="saveCurrentReport()" class="px-2.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-lg shadow-xs flex items-center gap-1">
+                    <span>💾</span> <span>सेव करें</span>
+                </button>
+                <button type="button" onclick="openSavedReportsModal()" class="px-2.5 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs font-semibold rounded-lg border border-indigo-200 flex items-center gap-1">
+                    <span>📁</span> <span>रिपोर्ट्स</span>
+                    <span id="saved-count-badge" class="bg-indigo-700 text-white text-[10px] px-1.5 py-0.5 rounded-full leading-none">0</span>
+                </button>
+                <button type="button" id="pdf-print-btn" onclick="safeWindowPrint()" class="px-2.5 py-1.5 bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold rounded-lg shadow-xs flex items-center gap-1" title="ब्राउज़र का A4 प्रिंट / Save as PDF प्रीव्यू खोलें">
+                    <span>🖨️</span> <span>PDF प्रिंट</span>
+                </button>
+                <button type="button" id="pdf-download-btn" onclick="downloadDirectPDF()" class="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold rounded-lg border border-slate-300 flex items-center gap-1" title="सीधे PDF फाइल डाउनलोड करें">
+                    <span id="pdf-download-icon">⬇️</span> <span id="pdf-download-text">PDF डाउनलोड</span>
+                </button>
+                <button type="button" onclick="openShareModalForCurrent()" class="px-2.5 py-1.5 bg-blue-800 hover:bg-blue-900 text-white text-xs font-semibold rounded-lg shadow-xs flex items-center gap-1">
+                    <span>📤</span> <span>शेयर करें</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Row 2: Rich Text Formatting Toolbar -->
+        <div class="border-t border-slate-100 bg-slate-50">
+            <div class="max-w-[210mm] mx-auto px-2.5 py-1.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                <span class="text-[11px] font-semibold text-slate-500 whitespace-nowrap mr-0.5">फ़ॉर्मेटिंग:</span>
+
+                <!-- Font Size Controls (A- / Slider / Dropdown / A+) -->
+                <button type="button" onmousedown="event.preventDefault()" onclick="changeFontSize(-1)" class="fmt-btn" title="फ़ॉन्ट छोटा करें">A-</button>
+                <input
+                    type="range"
+                    id="font-size-slider"
+                    min="10"
+                    max="28"
+                    value="14"
+                    step="1"
+                    oninput="setExactFontSize(this.value, false)"
+                    onchange="setExactFontSize(this.value, true)"
+                    class="w-16 sm:w-20 accent-blue-800 cursor-pointer shrink-0"
+                    title="फ़ॉन्ट साइज़ स्लाइडर"
+                >
+                <select id="font-size-select" onmousedown="event.stopPropagation()" onchange="setExactFontSize(this.value, true)" class="h-[34px] px-1.5 rounded-md border border-slate-300 bg-white text-xs font-semibold text-slate-700 outline-none" title="फ़ॉन्ट साइज़">
+                    <option value="10">10px</option>
+                    <option value="11">11px</option>
+                    <option value="12">12px</option>
+                    <option value="13">13px</option>
+                    <option value="14" selected>14px</option>
+                    <option value="15">15px</option>
+                    <option value="16">16px</option>
+                    <option value="18">18px</option>
+                    <option value="20">20px</option>
+                    <option value="22">22px</option>
+                    <option value="24">24px</option>
+                    <option value="28">28px</option>
+                </select>
+                <button type="button" onmousedown="event.preventDefault()" onclick="changeFontSize(1)" class="fmt-btn" title="फ़ॉन्ट बड़ा करें">A+</button>
+
+                <div class="w-[1px] h-5 bg-slate-300 mx-0.5 shrink-0"></div>
+
+                <!-- Bold, Underline, Italic -->
+                <button type="button" onmousedown="event.preventDefault()" onclick="execFmt('bold')" class="fmt-btn font-bold" title="बोल्ड (Bold)">B</button>
+                <button type="button" onmousedown="event.preventDefault()" onclick="execFmt('underline')" class="fmt-btn underline" title="अंडरलाइन (Underline)">U</button>
+                <button type="button" onmousedown="event.preventDefault()" onclick="execFmt('italic')" class="fmt-btn italic" title="इटैलिक (Italic)">I</button>
+
+                <div class="w-[1px] h-5 bg-slate-300 mx-0.5 shrink-0"></div>
+
+                <!-- Alignment -->
+                <button type="button" onmousedown="event.preventDefault()" onclick="execFmt('justifyLeft')" class="fmt-btn text-xs" title="बायें (Left)">⬅</button>
+                <button type="button" onmousedown="event.preventDefault()" onclick="execFmt('justifyCenter')" class="fmt-btn text-xs" title="बीच में (Center)">↔</button>
+                <button type="button" onmousedown="event.preventDefault()" onclick="execFmt('justifyFull')" class="fmt-btn text-xs" title="बराबर (Justify)">☰</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main A4 Printable Report Area -->
+    <main class="px-0 sm:px-3">
+
+        <!-- TOP AD SLOT (Responsive Banner - Excluded from Print & PDF/JPG) -->
+        <div class="ad-slot no-print" id="top-ad-slot">
+            <span class="ad-slot-label">विज्ञापन / Ad Space - Google AdSense / AdMob Banner</span>
+            <span class="text-xs text-slate-500">यहाँ आपका 728x90 / 320x50 रिस्पॉन्सिव बैनर विज्ञापन दिखेगा</span>
+            <!-- अपना Google AdSense कोड यहाँ पेस्ट करें:
+            <ins class="adsbygoogle"
+                 style="display:block"
+                 data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+                 data-ad-slot="XXXXXXXXXX"
+                 data-ad-format="auto"
+                 data-full-width-responsive="true"></ins>
+            <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+            -->
+        </div>
+
+        <div class="a4-sheet" id="report-paper">
+            <div id="igrs-form">
+                <!-- Header Section -->
+                <div class="flex flex-wrap items-center gap-2 mb-2.5">
+                    <label for="ref_no" class="font-bold text-[14px] sm:text-[15px] whitespace-nowrap">
+                        आई0जी0आर0एस0 सन्दर्भ संख्या –
+                    </label>
+                    <input
+                        type="text"
+                        id="ref_no"
+                        class="header-input flex-1 min-w-[170px] text-[14.5px]"
+                        placeholder="यहाँ सन्दर्भ संख्या टाइप करें..."
+                        autocomplete="off"
+                    >
+                </div>
+
+                <!-- Official 8-Row Table -->
+                <table class="igrs-table">
+                    <tbody>
+                        <!-- Row 01 -->
+                        <tr class="compact-row">
+                            <td class="col-sn">01</td>
+                            <td class="col-label">आवेदक/शिकायतकर्ता का नाम/पिता का नाम व पता व मो0नम्बर</td>
+                            <td class="col-input">
+                                <div id="field_01" class="rich-field" contenteditable="true" data-placeholder="यहाँ टाइप करें..."></div>
+                            </td>
+                        </tr>
+
+                        <!-- Row 02 -->
+                        <tr class="compact-row">
+                            <td class="col-sn">02</td>
+                            <td class="col-label">जांच करने वाले जांच अधिकारी का नाम व पदनाम व मोबाइल नम्बर</td>
+                            <td class="col-input">
+                                <div id="field_02" class="rich-field" contenteditable="true" data-placeholder="यहाँ टाइप करें..."></div>
+                            </td>
+                        </tr>
+
+                        <!-- Row 03 -->
+                        <tr class="compact-row">
+                            <td class="col-sn">03</td>
+                            <td class="col-label">अभिलेखीय साक्ष्य/शिकायतकर्ता का बयान व जांच के समय का जी0पी0एस0 फोटो</td>
+                            <td class="col-input">
+                                <div id="field_03" class="rich-field" contenteditable="true" data-placeholder="यहाँ टाइप करें..."></div>
+                            </td>
+                        </tr>
+
+                        <!-- Row 04 -->
+                        <tr class="compact-row">
+                            <td class="col-sn">04</td>
+                            <td class="col-label">स्पॉट मेमो जिसमें दो स्वतंत्र गवाहों के बयान व मोबाइल नम्बर अंकित हो (बयान में जांच अधिकारी के हस्ताक्षर अनिवार्य है।)</td>
+                            <td class="col-input">
+                                <div id="field_04" class="rich-field" contenteditable="true" data-placeholder="यहाँ टाइप करें..."></div>
+                            </td>
+                        </tr>
+
+                        <!-- Row 05 -->
+                        <tr class="compact-row">
+                            <td class="col-sn">05</td>
+                            <td class="col-label">कार्यवाही का विवरण/प्रस्तावित कार्यवाही का विवरण।</td>
+                            <td class="col-input">
+                                <div id="field_05" class="rich-field" contenteditable="true" data-placeholder="यहाँ टाइप करें..."></div>
+                            </td>
+                        </tr>
+
+                        <!-- Row 06 -->
+                        <tr class="compact-row">
+                            <td class="col-sn">06</td>
+                            <td class="col-label">यदि मामला न्यायालय में विचाराधीन हो तो न्यायालय का नाम व वाद संख्या व पेशी दिनांक।</td>
+                            <td class="col-input">
+                                <div id="field_06" class="rich-field" contenteditable="true" data-placeholder="यहाँ टाइप करें..."></div>
+                            </td>
+                        </tr>
+
+                        <!-- Row 07 -->
+                        <tr class="compact-row">
+                            <td class="col-sn">07</td>
+                            <td class="col-label">यदि आवश्यकतानुसार कार्यवाही की गयी हो तो उसका विवरण।</td>
+                            <td class="col-input">
+                                <div id="field_07" class="rich-field" contenteditable="true" data-placeholder="यहाँ टाइप करें..."></div>
+                            </td>
+                        </tr>
+
+                        <!-- Row 08: Large Summary Area -->
+                        <tr>
+                            <td class="col-sn" style="border-bottom: 1.5px solid #000;">08</td>
+                            <td colspan="2" style="padding: 8px 10px 12px 10px; border-bottom: 1.5px solid #000;">
+                                <div class="font-bold text-[14px] mb-1.5">जांच का सारांशः–</div>
+                                <div
+                                    id="field_08"
+                                    class="rich-field summary-editable"
+                                    contenteditable="true"
+                                    data-placeholder="महोदय, यहाँ अपनी पूरी जांच आख्या / सारांश टाइप करें... (किसी भी शब्द को सेलेक्ट करके ऊपर से बोल्ड, अंडरलाइन या छोटा-बड़ा कर सकते हैं)"
+                                ></div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- Footer Section -->
+                <div class="mt-6 pt-2 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-5">
+                    <!-- Left: Date -->
+                    <div class="flex items-center gap-2 w-full sm:w-auto">
+                        <label for="report_date" class="font-bold text-[13.5px] whitespace-nowrap">दिनांक :-</label>
+                        <input
+                            type="text"
+                            id="report_date"
+                            class="header-input w-40 text-[13.5px]"
+                            placeholder="DD/MM/YYYY"
+                        >
+                    </div>
+
+                    <!-- Right: Officer Signature Details -->
+                    <div class="w-full sm:w-64 flex flex-col items-start sm:items-center text-left sm:text-center gap-0.5">
+                        <input
+                            type="text"
+                            id="officer_name"
+                            class="footer-sig-input w-full bg-transparent outline-none text-left sm:text-center font-semibold text-[13.5px] border-b border-transparent focus:border-blue-500"
+                            placeholder="जांच अधिकारी के नाम"
+                        >
+                        <input
+                            type="text"
+                            id="officer_designation"
+                            class="footer-sig-input w-full bg-transparent outline-none text-left sm:text-center text-[13px] border-b border-transparent focus:border-blue-500"
+                            placeholder="पदनाम"
+                        >
+                        <input
+                            type="tel"
+                            id="officer_mobile"
+                            class="footer-sig-input w-full bg-transparent outline-none text-left sm:text-center text-[13px] border-b border-transparent focus:border-blue-500"
+                            placeholder="मोबाइल नम्बर।"
+                        >
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BOTTOM AD SLOT (Responsive Banner - Excluded from Print & PDF/JPG) -->
+        <div class="ad-slot no-print" id="bottom-ad-slot">
+            <span class="ad-slot-label">विज्ञापन / Ad Space - Google AdSense / AdMob Banner</span>
+            <span class="text-xs text-slate-500">यहाँ आपका बॉटम रिस्पॉन्सिव बैनर विज्ञापन दिखेगा</span>
+            <!-- अपना Google AdSense कोड यहाँ पेस्ट करें:
+            <ins class="adsbygoogle"
+                 style="display:block"
+                 data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+                 data-ad-slot="YYYYYYYYYY"
+                 data-ad-format="auto"
+                 data-full-width-responsive="true"></ins>
+            <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+            -->
+        </div>
+    </main>
+
+    <!-- Compact Compliance Footer (Required for Google AdSense Approval) -->
+    <footer class="no-print max-w-[210mm] mx-auto mt-6 px-4 py-4 border-t border-slate-200 text-center text-xs text-slate-600">
+        <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 mb-2 font-medium">
+            <button type="button" onclick="openInfoModal('about')" class="hover:text-blue-700 hover:underline">About Us (हमारे बारे में)</button>
+            <span class="text-slate-300">|</span>
+            <button type="button" onclick="openInfoModal('privacy')" class="hover:text-blue-700 hover:underline">Privacy Policy (गोपनीयता नीति)</button>
+            <span class="text-slate-300">|</span>
+            <button type="button" onclick="openInfoModal('contact')" class="hover:text-blue-700 hover:underline">Contact Us (संपर्क करें)</button>
+            <span class="text-slate-300">|</span>
+            <button type="button" onclick="openInfoModal('adsettings')" class="text-blue-700 font-semibold hover:underline">⚙️ Ad Settings / गाइड</button>
+        </div>
+        <p class="text-[11px] text-slate-400">© 2026 IGRS जांच आख्या टाइपिंग ऐप • सभी डेटा आपके डिवाइस में ही सुरक्षित रहता है।</p>
+    </footer>
+
+    <!-- Saved Reports Modal (100+ Reports via IndexedDB) -->
+    <div id="reports-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-3">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[88vh] flex flex-col border border-slate-200 overflow-hidden">
+            <div class="px-4 py-3 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+                <div>
+                    <h2 class="text-base font-bold text-slate-900">📁 सेव की गई रिपोर्ट्स</h2>
+                    <p id="reports-capacity-label" class="text-xs text-slate-600">सेव की गई रिपोर्ट्स: 0 (100+ क्षमता)</p>
+                </div>
+                <button type="button" onclick="closeSavedReportsModal()" class="w-8 h-8 rounded-full hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold">✕</button>
+            </div>
+            <div class="px-4 py-2.5 border-b border-slate-100 bg-white">
+                <input
+                    type="text"
+                    id="report-search"
+                    oninput="renderSavedReportsList()"
+                    placeholder="🔍 IGRS संख्या या आवेदक के नाम से खोजें..."
+                    class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                >
+            </div>
+            <div id="saved-reports-list" class="p-3 overflow-y-auto flex-1 space-y-2.5 bg-slate-50"></div>
+        </div>
+    </div>
+
+    <!-- Share With Format Modal (PDF / JPG & WhatsApp / Gmail / Download) -->
+    <div id="share-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-5 border border-slate-200">
+            <div class="flex items-center justify-between mb-3">
+                <h2 class="text-base font-bold text-slate-900">📤 रिपोर्ट शेयर / डाउनलोड करें</h2>
+                <button type="button" onclick="closeShareModal()" class="w-7 h-7 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-500 font-bold">✕</button>
+            </div>
+
+            <div class="mb-4">
+                <p class="text-xs font-semibold text-slate-700 mb-2">1. फॉर्मेट चुनें:</p>
+                <div class="grid grid-cols-2 gap-2">
+                    <label class="cursor-pointer">
+                        <input type="radio" name="export-format" value="pdf" checked class="peer sr-only">
+                        <div class="p-2.5 rounded-xl border-2 border-slate-200 peer-checked:border-blue-700 peer-checked:bg-blue-50 text-center transition">
+                            <div class="text-lg">📄</div>
+                            <div class="text-xs font-bold text-slate-800">PDF फाइल</div>
+                            <div class="text-[10px] text-slate-500">A4 प्रिंट फॉर्मेट</div>
+                        </div>
+                    </label>
+                    <label class="cursor-pointer">
+                        <input type="radio" name="export-format" value="jpg" class="peer sr-only">
+                        <div class="p-2.5 rounded-xl border-2 border-slate-200 peer-checked:border-blue-700 peer-checked:bg-blue-50 text-center transition">
+                            <div class="text-lg">🖼️</div>
+                            <div class="text-xs font-bold text-slate-800">JPG फोटो</div>
+                            <div class="text-[10px] text-slate-500">हाई-क्वालिटी इमेज</div>
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <p class="text-xs font-semibold text-slate-700 mb-2">2. शेयर या डाउनलोड का माध्यम चुनें:</p>
+            <div class="space-y-2.5">
+                <button type="button" onclick="handleShareAction('whatsapp')" class="w-full p-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm flex items-center gap-3 text-left transition">
+                    <span class="text-xl">💬</span>
+                    <div>
+                        <div class="leading-tight">WhatsApp पर शेयर करें</div>
+                        <div class="text-[11px] font-normal text-emerald-100">चुना गया PDF/JPG सीधे भेजें</div>
+                    </div>
+                </button>
+                <button type="button" onclick="handleShareAction('gmail')" class="w-full p-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-sm flex items-center gap-3 text-left transition">
+                    <span class="text-xl">📧</span>
+                    <div>
+                        <div class="leading-tight">Gmail पर भेजें</div>
+                        <div class="text-[11px] font-normal text-rose-100">फाइल अटैच करने के लिए Gmail खोलें</div>
+                    </div>
+                </button>
+                <button type="button" onclick="handleShareAction('download')" class="w-full p-3 rounded-xl bg-blue-800 hover:bg-blue-900 text-white font-semibold text-sm flex items-center gap-3 text-left transition">
+                    <span class="text-xl">⬇️</span>
+                    <div>
+                        <div class="leading-tight">सीधे डाउनलोड करें</div>
+                        <div class="text-[11px] font-normal text-blue-100">फोन में PDF या JPG सेव करें</div>
+                    </div>
+                </button>
+            </div>
+
+            <div id="export-status" class="hidden mt-3 text-center text-xs font-semibold text-blue-700 bg-blue-50 py-2 rounded-lg border border-blue-200">
+                ⏳ फाइल तैयार हो रही है, कृपया प्रतीक्षा करें...
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Clear Confirmation Modal -->
+    <div id="clear-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+        <div class="bg-white rounded-2xl shadow-xl max-w-sm w-full p-5 border border-slate-200">
+            <h2 class="text-base font-bold text-slate-900 mb-2">नई रिपोर्ट शुरू करें?</h2>
+            <p class="text-xs text-slate-600 mb-5">क्या आप वर्तमान स्क्रीन को साफ़ करके नई रिपोर्ट लिखना चाहते हैं? (सेव की गई पुरानी रिपोर्ट्स सुरक्षित रहेंगी।)</p>
+            <div class="flex justify-end gap-2">
+                <button type="button" onclick="closeClearModal()" class="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs">रद्द करें</button>
+                <button type="button" onclick="confirmClearAll()" class="px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-semibold text-xs">हाँ, नया फॉर्म खोलें</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Info Modal (About Us, Privacy Policy, Contact, Ad Settings) -->
+    <div id="info-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full max-h-[85vh] flex flex-col border border-slate-200 overflow-hidden">
+            <div class="px-4 py-3 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+                <h2 id="info-modal-title" class="text-base font-bold text-slate-900">जानकारी</h2>
+                <button type="button" onclick="closeInfoModal()" class="w-8 h-8 rounded-full hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold">✕</button>
+            </div>
+            <div id="info-modal-body" class="p-4 overflow-y-auto text-sm text-slate-700 leading-relaxed space-y-3"></div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="no-print">सफलतापूर्वक सेव किया गया!</div>
+
+    <script>
+        /* =========================================================
+           1. CONFIGURATION & STATE
+        ========================================================= */
+        const DRAFT_KEY = 'up_igrs_active_draft_v2';
+        const DB_NAME = 'UP_IGRS_REPORTS_DB';
+        const DB_VERSION = 1;
+        const STORE_NAME = 'reports';
+
+        const richIds = ['field_01', 'field_02', 'field_03', 'field_04', 'field_05', 'field_06', 'field_07', 'field_08'];
+        const inputIds = ['ref_no', 'report_date', 'officer_name', 'officer_designation', 'officer_mobile'];
+
+        let db = null;
+        let savedReportsCache = [];
+        let currentReportId = null;
+        let shareTargetReport = null;
+        let toastTimer = null;
+        let deferredPrompt = null;
+
+        const saveStatusEl = document.getElementById('save-status');
+        const countBadgeEl = document.getElementById('saved-count-badge');
+        const toastEl = document.getElementById('toast');
+
+        /* =========================================================
+           2. PWA INSTALL PROMPT & NETLIFY HELP
+        ========================================================= */
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            const installBtn = document.getElementById('pwa-install-btn');
+            if (installBtn) installBtn.classList.remove('hidden');
+        });
+
+        async function triggerPWAInstall() {
+            if (!deferredPrompt) {
+                showToast("Chrome मेनू (⋮) से 'Install app' चुनें।");
+                return;
+            }
+            deferredPrompt.prompt();
+            await deferredPrompt.userChoice;
+            deferredPrompt = null;
+            const installBtn = document.getElementById('pwa-install-btn');
+            if (installBtn) installBtn.classList.add('hidden');
+        }
+
+        function toggleNetlifyHelp() {
+            const panel = document.getElementById('netlify-help-panel');
+            if (panel) panel.classList.toggle('hidden');
+        }
+
+        /* =========================================================
+           3. TOAST HELPER
+        ========================================================= */
+        function showToast(msg) {
+            toastEl.textContent = msg;
+            toastEl.classList.add('show');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+        }
+
+        /* =========================================================
+           4. RICH TEXT FORMATTING (Font Size, Bold, Underline, Align)
+        ========================================================= */
+        function execFmt(command, value = null) {
+            try {
+                document.execCommand(command, false, value);
+                saveWorkingDraft();
+            } catch (err) {
+                console.error('Formatting error:', err);
+            }
+        }
+
+        function setExactFontSize(pxSize, showNotification = true) {
+            const size = parseInt(pxSize, 10);
+            if (!size || isNaN(size)) return;
+
+            const select = document.getElementById('font-size-select');
+            const slider = document.getElementById('font-size-slider');
+            if (slider) slider.value = String(size);
+            if (select && Array.from(select.options).some(o => o.value === String(size))) {
+                select.value = String(size);
+            }
+
+            const sel = window.getSelection();
+            if (!sel || sel.rangeCount === 0 || sel.getRangeAt(0).collapsed) {
+                if (showNotification) showToast('पहले किसी टेक्स्ट को सेलेक्ट करें');
+                return;
+            }
+
+            document.execCommand('fontSize', false, '7');
+            document.querySelectorAll('font[size="7"]').forEach(fontEl => {
+                const span = document.createElement('span');
+                span.style.fontSize = size + 'px';
+                span.innerHTML = fontEl.innerHTML;
+                fontEl.parentNode.replaceChild(span, fontEl);
+            });
+
+            saveWorkingDraft();
+            if (showNotification) showToast(`फ़ॉन्ट साइज़: ${size}px`);
+        }
+
+        function changeFontSize(delta) {
+            const select = document.getElementById('font-size-select');
+            const sizes = Array.from(select.options).map(o => parseInt(o.value, 10));
+            const current = parseInt(select.value, 10) || 14;
+            let idx = sizes.indexOf(current);
+            if (idx === -1) idx = 4;
+            const nextIdx = Math.max(0, Math.min(sizes.length - 1, idx + delta));
+            setExactFontSize(sizes[nextIdx], true);
+        }
+
+        /* =========================================================
+           5. DATA EXTRACTION, POPULATION & AUTO-SAVE
+        ========================================================= */
+        function getCurrentFormData() {
+            const data = {
+                id: currentReportId || ('igrs_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7)),
+                updatedAt: new Date().toISOString()
+            };
+            inputIds.forEach(id => {
+                const el = document.getElementById(id);
+                data[id] = el ? el.value : '';
+            });
+            richIds.forEach(id => {
+                const el = document.getElementById(id);
+                data[id] = el ? el.innerHTML : '';
+            });
+            return data;
+        }
+
+        function populateFormData(data) {
+            currentReportId = data.id || null;
+            inputIds.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.value = data[id] || '';
+            });
+            richIds.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.innerHTML = data[id] || '';
+            });
+            saveWorkingDraft();
+        }
+
+        function stripHtml(html) {
+            const tmp = document.createElement('div');
+            tmp.innerHTML = html || '';
+            return (tmp.textContent || tmp.innerText || '').trim();
+        }
+
+        function saveWorkingDraft() {
+            try {
+                const draft = getCurrentFormData();
+                draft._isCurrentId = currentReportId;
+                localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+                const t = new Date().toLocaleTimeString('hi-IN', { hour: '2-digit', minute: '2-digit' });
+                saveStatusEl.textContent = `ऑटो-सेव • ${t}`;
+            } catch (e) {}
+        }
+
+        function loadWorkingDraft() {
+            try {
+                const raw = localStorage.getItem(DRAFT_KEY);
+                if (!raw) return;
+                const draft = JSON.parse(raw);
+                currentReportId = draft._isCurrentId || null;
+                inputIds.forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el && draft[id] !== undefined) el.value = draft[id];
+                });
+                richIds.forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el && draft[id] !== undefined) el.innerHTML = draft[id];
+                });
+            } catch (e) {}
+        }
+
+        /* =========================================================
+           6. INDEXEDDB STORAGE (100+ Reports Capacity)
+        ========================================================= */
+        function initDB() {
+            return new Promise((resolve) => {
+                if (!window.indexedDB) {
+                    refreshSavedReports().then(resolve);
+                    return;
+                }
+                const request = indexedDB.open(DB_NAME, DB_VERSION);
+                request.onupgradeneeded = (e) => {
+                    const database = e.target.result;
+                    if (!database.objectStoreNames.contains(STORE_NAME)) {
+                        database.createObjectStore(STORE_NAME, { keyPath: 'id' });
+                    }
+                };
+                request.onsuccess = (e) => {
+                    db = e.target.result;
+                    refreshSavedReports().then(resolve);
+                };
+                request.onerror = () => resolve(null);
+            });
+        }
+
+        function refreshSavedReports() {
+            return new Promise((resolve) => {
+                if (!db) {
+                    try {
+                        savedReportsCache = JSON.parse(localStorage.getItem('up_igrs_saved_list') || '[]');
+                    } catch (e) {
+                        savedReportsCache = [];
+                    }
+                    updateCountBadge();
+                    resolve(savedReportsCache);
+                    return;
+                }
+                const tx = db.transaction(STORE_NAME, 'readonly');
+                const req = tx.objectStore(STORE_NAME).getAll();
+                req.onsuccess = () => {
+                    savedReportsCache = (req.result || []).sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt));
+                    updateCountBadge();
+                    resolve(savedReportsCache);
+                };
+                req.onerror = () => resolve([]);
+            });
+        }
+
+        function updateCountBadge() {
+            const count = savedReportsCache.length;
+            countBadgeEl.textContent = String(count);
+            const cap = document.getElementById('reports-capacity-label');
+            if (cap) cap.textContent = `सेव की गई रिपोर्ट्स: ${count} (100+ क्षमता)`;
+        }
+
+        function saveCurrentReport() {
+            const data = getCurrentFormData();
+            currentReportId = data.id;
+
+            if (!db) {
+                const idx = savedReportsCache.findIndex(r => r.id === data.id);
+                if (idx >= 0) savedReportsCache[idx] = data;
+                else savedReportsCache.unshift(data);
+                try {
+                    localStorage.setItem('up_igrs_saved_list', JSON.stringify(savedReportsCache));
+                } catch (e) {}
+                updateCountBadge();
+                saveWorkingDraft();
+                showToast(`✅ रिपोर्ट सेव हो गई! (कुल सेव: ${savedReportsCache.length})`);
+                return;
+            }
+
+            const tx = db.transaction(STORE_NAME, 'readwrite');
+            tx.objectStore(STORE_NAME).put(data);
+            tx.oncomplete = async () => {
+                await refreshSavedReports();
+                saveWorkingDraft();
+                showToast(`✅ रिपोर्ट सेव हो गई! (कुल सेव: ${savedReportsCache.length})`);
+            };
+            tx.onerror = () => showToast('रिपोर्ट सेव करने में त्रुटि आई।');
+        }
+
+        function deleteSavedReport(id) {
+            if (!db) {
+                savedReportsCache = savedReportsCache.filter(r => r.id !== id);
+                localStorage.setItem('up_igrs_saved_list', JSON.stringify(savedReportsCache));
+                if (currentReportId === id) currentReportId = null;
+                updateCountBadge();
+                renderSavedReportsList();
+                showToast('🗑️ रिपोर्ट डिलीट की गई।');
+                return;
+            }
+            const tx = db.transaction(STORE_NAME, 'readwrite');
+            tx.objectStore(STORE_NAME).delete(id);
+            tx.oncomplete = async () => {
+                if (currentReportId === id) currentReportId = null;
+                await refreshSavedReports();
+                renderSavedReportsList();
+                showToast('🗑️ रिपोर्ट डिलीट की गई।');
+            };
+        }
+
+        /* =========================================================
+           7. SAVED REPORTS MODAL UI
+        ========================================================= */
+        function openSavedReportsModal() {
+            refreshSavedReports().then(() => {
+                renderSavedReportsList();
+                const m = document.getElementById('reports-modal');
+                m.classList.remove('hidden');
+                m.classList.add('flex');
+            });
+        }
+
+        function closeSavedReportsModal() {
+            const m = document.getElementById('reports-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function renderSavedReportsList() {
+            const container = document.getElementById('saved-reports-list');
+            const query = (document.getElementById('report-search').value || '').toLowerCase().trim();
+
+            const filtered = savedReportsCache.filter(r => {
+                const ref = (r.ref_no || '').toLowerCase();
+                const applicant = stripHtml(r.field_01).toLowerCase();
+                return !query || ref.includes(query) || applicant.includes(query);
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="text-center py-10 text-slate-500 text-sm">कोई सेव की गई रिपोर्ट नहीं मिली।</div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(r => {
+                const refText = r.ref_no ? r.ref_no : 'बिना सन्दर्भ संख्या';
+                const applicantText = stripHtml(r.field_01).slice(0, 75) || 'आवेदक का नाम खाली';
+                const dt = new Date(r.updatedAt).toLocaleString('hi-IN', {
+                    day: '2-digit', month: 'short', year: 'numeric',
+                    hour: '2-digit', minute: '2-digit'
+                });
+                return `
+                    <div class="bg-white rounded-xl p-3 border border-slate-200 shadow-xs flex flex-col gap-2">
+                        <div class="min-w-0">
+                            <div class="font-bold text-sm text-blue-900 truncate">IGRS: ${refText}</div>
+                            <div class="text-xs text-slate-700 truncate">${applicantText}</div>
+                            <div class="text-[11px] text-slate-400 mt-0.5">${dt}</div>
+                        </div>
+                        <div class="flex items-center gap-1.5 pt-1 border-t border-slate-100">
+                            <button onclick="openReportById('${r.id}')" class="flex-1 py-1.5 px-2 bg-blue-50 hover:bg-blue-100 text-blue-800 text-xs font-semibold rounded-lg">खोलें / एडिट</button>
+                            <button onclick="openShareModalForId('${r.id}')" class="flex-1 py-1.5 px-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-semibold rounded-lg">शेयर करें</button>
+                            <button onclick="deleteSavedReport('${r.id}')" class="py-1.5 px-2.5 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold rounded-lg">डिलीट</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openReportById(id) {
+            const report = savedReportsCache.find(r => r.id === id);
+            if (!report) return;
+            populateFormData(report);
+            closeSavedReportsModal();
+            showToast('📂 रिपोर्ट एडिटिंग के लिए खुल गई!');
+        }
+
+        /* =========================================================
+           8. CLEAR / NEW REPORT MODAL
+        ========================================================= */
+        function openClearModal() {
+            const m = document.getElementById('clear-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+        function closeClearModal() {
+            const m = document.getElementById('clear-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+        function confirmClearAll() {
+            currentReportId = null;
+            inputIds.forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+            richIds.forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = ''; });
+            localStorage.removeItem(DRAFT_KEY);
+            closeClearModal();
+            saveStatusEl.textContent = 'नई रिपोर्ट तैयार है';
+            showToast('📄 नया खाली फॉर्म तैयार है।');
+        }
+
+        /* =========================================================
+           9. PRINT, DIRECT PDF DOWNLOAD & SHARE (PDF / JPG)
+        ========================================================= */
+        function safeWindowPrint() {
+            try {
+                window.print();
+            } catch (err) {
+                console.error('window.print() blocked or failed:', err);
+                showToast('⚠️ प्रिंट प्रीव्यू नहीं खुला — कृपया "PDF डाउनलोड" बटन का उपयोग करें।');
+            }
+        }
+
+        async function downloadDirectPDF() {
+            const btn = document.getElementById('pdf-download-btn');
+            const textEl = document.getElementById('pdf-download-text');
+            const iconEl = document.getElementById('pdf-download-icon');
+            const originalText = textEl ? textEl.textContent : 'PDF डाउनलोड';
+            const originalIcon = iconEl ? iconEl.textContent : '⬇️';
+
+            if (btn) btn.disabled = true;
+            if (textEl) textEl.textContent = 'PDF बन रही है...';
+            if (iconEl) iconEl.textContent = '⏳';
+
+            try {
+                const { blob, filename } = await generateReportExport('pdf', getCurrentFormData());
+                triggerBlobDownload(blob, filename);
+                showToast(`✅ ${filename} डाउनलोड हो गई!`);
+            } catch (err) {
+                console.error('Direct PDF generation error:', err);
+                showToast(err.message || 'PDF बनाने में त्रुटि आई।');
+            } finally {
+                if (btn) btn.disabled = false;
+                if (textEl) textEl.textContent = originalText;
+                if (iconEl) iconEl.textContent = originalIcon;
+            }
+        }
+
+        function openShareModalForCurrent() {
+            shareTargetReport = getCurrentFormData();
+            const m = document.getElementById('share-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function openShareModalForId(id) {
+            const report = savedReportsCache.find(r => r.id === id);
+            if (!report) return;
+            shareTargetReport = report;
+            const m = document.getElementById('share-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeShareModal() {
+            const m = document.getElementById('share-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function getSelectedExportFormat() {
+            const checked = document.querySelector('input[name="export-format"]:checked');
+            return checked ? checked.value : 'pdf';
+        }
+
+        async function generateReportExport(format, reportObj) {
+            if (!window.html2canvas) {
+                throw new Error('html2canvas लोड नहीं हो सका। इंटरनेट कनेक्शन जांचें।');
+            }
+
+            const previousData = getCurrentFormData();
+            const needsRestore = reportObj && reportObj.id !== currentReportId;
+            if (needsRestore) populateFormData(reportObj);
+
+            const sheet = document.getElementById('report-paper') || document.querySelector('.a4-sheet');
+
+            // Render high-res canvas with onclone fix to prevent ANY Devanagari matra/text clipping
+            const canvas = await window.html2canvas(sheet, {
+                scale: 2,
+                useCORS: true,
+                backgroundColor: '#ffffff',
+                logging: false,
+                windowWidth: 900,
+                onclone: (clonedDoc) => {
+                    const clonedSheet = clonedDoc.getElementById('report-paper') || clonedDoc.querySelector('.a4-sheet');
+                    if (!clonedSheet) return;
+
+                    // Convert every input & textarea to a clean div so html2canvas never clips Hindi characters
+                    clonedSheet.querySelectorAll('input[type="text"], input[type="date"], input[type="tel"], textarea').forEach(el => {
+                        const computed = clonedDoc.defaultView.getComputedStyle(el);
+                        const div = clonedDoc.createElement('div');
+                        div.textContent = el.value && el.value.trim() !== '' ? el.value : '';
+                        div.style.fontFamily = computed.fontFamily;
+                        div.style.fontSize = computed.fontSize;
+                        div.style.fontWeight = computed.fontWeight;
+                        div.style.fontStyle = computed.fontStyle;
+                        div.style.textDecoration = computed.textDecoration;
+                        div.style.textAlign = computed.textAlign;
+                        div.style.color = computed.color;
+                        div.style.width = '100%';
+                        div.style.boxSizing = 'border-box';
+                        div.style.whiteSpace = 'pre-wrap';
+                        div.style.wordBreak = 'break-word';
+                        div.style.overflow = 'visible';
+                        div.style.height = 'auto';
+                        div.style.minHeight = '1.4em';
+                        div.style.lineHeight = '1.6';
+                        div.style.padding = '3px 4px';
+                        div.style.border = 'none';
+                        div.style.background = 'transparent';
+                        if (el.parentNode) el.parentNode.replaceChild(div, el);
+                    });
+
+                    // Ensure visible overflow and safe line-height across all table cells & editable divs
+                    clonedSheet.querySelectorAll('td, tr, .rich-field, .summary-editable').forEach(node => {
+                        node.style.overflow = 'visible';
+                        node.style.height = 'auto';
+                        if (!node.classList.contains('summary-editable')) {
+                            node.style.lineHeight = '1.6';
+                        }
+                    });
+                }
+            });
+
+            if (needsRestore) populateFormData(previousData);
+
+            const safeRef = ((reportObj && reportObj.ref_no) || 'report').replace(/[^a-zA-Z0-9_-]/g, '_');
+
+            if (format === 'jpg') {
+                const dataUrl = canvas.toDataURL('image/jpeg', 0.95);
+                const res = await fetch(dataUrl);
+                const blob = await res.blob();
+                return { blob, filename: `IGRS_${safeRef}.jpg`, mime: 'image/jpeg' };
+            } else {
+                if (!window.jspdf || !window.jspdf.jsPDF) {
+                    throw new Error('jsPDF लोड नहीं हो सका। इंटरनेट कनेक्शन जांचें।');
+                }
+                const { jsPDF } = window.jspdf;
+                const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+                const pageWidth = pdf.internal.pageSize.getWidth();
+                const pageHeight = pdf.internal.pageSize.getHeight();
+                const imgData = canvas.toDataURL('image/jpeg', 0.95);
+                const imgProps = pdf.getImageProperties(imgData);
+                const pdfHeight = (imgProps.height * pageWidth) / imgProps.width;
+
+                if (pdfHeight <= pageHeight) {
+                    pdf.addImage(imgData, 'JPEG', 0, 0, pageWidth, pdfHeight);
+                } else {
+                    const scaledWidth = (imgProps.width * pageHeight) / imgProps.height;
+                    const xOffset = (pageWidth - scaledWidth) / 2;
+                    pdf.addImage(imgData, 'JPEG', xOffset, 0, scaledWidth, pageHeight);
+                }
+                return { blob: pdf.output('blob'), filename: `IGRS_${safeRef}.pdf`, mime: 'application/pdf' };
+            }
+        }
+
+        function triggerBlobDownload(blob, filename) {
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+
+        async function handleShareAction(channel) {
+            const format = getSelectedExportFormat();
+            const r = shareTargetReport || getCurrentFormData();
+            const statusEl = document.getElementById('export-status');
+            statusEl.classList.remove('hidden');
+
+            try {
+                const { blob, filename, mime } = await generateReportExport(format, r);
+                const file = new File([blob], filename, { type: mime });
+                const subjectText = `IGRS जांच आख्या - सन्दर्भ संख्या: ${r.ref_no || ''}`;
+                const bodyText = `महोदय,\nकृपया संलग्न IGRS जांच आख्या (${r.ref_no || 'रिपोर्ट'}) का अवलोकन करें।`;
+
+                statusEl.classList.add('hidden');
+                closeShareModal();
+
+                if (channel === 'download') {
+                    triggerBlobDownload(blob, filename);
+                    showToast(`📥 ${filename} डाउनलोड हो गई!`);
+                    return;
+                }
+
+                if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                    try {
+                        await navigator.share({ title: subjectText, text: bodyText, files: [file] });
+                        showToast('✅ रिपोर्ट शेयर हो गई!');
+                        return;
+                    } catch (err) {
+                        if (err.name === 'AbortError') return;
+                    }
+                }
+
+                // Fallback: Download file first, then open WhatsApp or Gmail
+                triggerBlobDownload(blob, filename);
+                if (channel === 'whatsapp') {
+                    window.open(`https://wa.me/?text=${encodeURIComponent(bodyText)}`, '_blank');
+                    showToast(`📥 ${filename} डाउनलोड हुई! WhatsApp में अटैच करें।`);
+                } else if (channel === 'gmail') {
+                    window.location.href = `mailto:?subject=${encodeURIComponent(subjectText)}&body=${encodeURIComponent(bodyText)}`;
+                    showToast(`📥 ${filename} डाउनलोड हुई! Gmail में अटैच करें।`);
+                }
+            } catch (err) {
+                statusEl.classList.add('hidden');
+                showToast(err.message || 'फाइल बनाने में त्रुटि आई।');
+            }
+        }
+
+        /* =========================================================
+           10. INFO MODALS (About, Privacy, Contact, Ad Settings)
+        ========================================================= */
+        function toggleAdPreview() {
+            document.body.classList.toggle('ads-hidden');
+            const isHidden = document.body.classList.contains('ads-hidden');
+            showToast(isHidden ? 'विज्ञापन स्लॉट छिपा दिए गए हैं।' : 'विज्ञापन स्लॉट दिखाई दे रहे हैं।');
+            openInfoModal('adsettings');
+        }
+
+        function openInfoModal(type) {
+            const titleEl = document.getElementById('info-modal-title');
+            const bodyEl = document.getElementById('info-modal-body');
+
+            if (type === 'about') {
+                titleEl.textContent = 'About Us (हमारे बारे में)';
+                bodyEl.innerHTML = `
+                    <p><strong>IGRS जांच आख्या टाइपिंग ऐप</strong> एक सरल, तेज़ और मोबाइल-फ्रेंडली वेब टूल है जिसे राजस्व व अन्य विभागीय अधिकारियों द्वारा जांच आख्या (रिपोर्ट) तैयार करने के लिए बनाया गया है।</p>
+                    <p>इस ऐप की मदद से आप सीधे मोबाइल से हिंदी में फॉर्मेटिंग (Bold, Underline, Font Size) के साथ रिपोर्ट टाइप कर सकते हैं, 100 से अधिक रिपोर्ट अपने फोन में सेव रख सकते हैं और एक क्लिक में PDF या JPG बना सकते हैं।</p>
+                `;
+            } else if (type === 'privacy') {
+                titleEl.textContent = 'Privacy Policy (गोपनीयता नीति)';
+                bodyEl.innerHTML = `
+                    <p><strong>1. डेटा सुरक्षा:</strong> इस ऐप में आपके द्वारा टाइप किया गया सारा डेटा केवल आपके अपने डिवाइस के लोकल ब्राउज़र (localStorage / IndexedDB) में सेव होता है। हम आपका कोई भी डेटा किसी सर्वर पर नहीं भेजते।</p>
+                    <p><strong>2. विज्ञापन (Ads):</strong> भविष्य में इस मुफ्त सेवा को चलाने के लिए Google AdSense या AdMob के माध्यम से विज्ञापन दिखाए जा सकते हैं। ये विज्ञापन कुकीज़ (Cookies) का उपयोग कर सकते हैं।</p>
+                    <p><strong>3. थर्ड-पार्टी शेयरिंग:</strong> WhatsApp या Gmail के माध्यम से रिपोर्ट शेयर करने की प्रक्रिया सीधे आपके डिवाइस के ऐप द्वारा की जाती है।</p>
+                `;
+            } else if (type === 'contact') {
+                titleEl.textContent = 'Contact Us (संपर्क करें)';
+                bodyEl.innerHTML = `
+                    <p>यदि आपको इस ऐप के उपयोग में कोई समस्या हो, नया फ़ीचर जुड़वाना हो या विज्ञापन से संबंधित बात करनी हो, तो संपर्क करें:</p>
+                    <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 text-xs space-y-1">
+                        <div><strong>ईमेल:</strong> support@example.com <em>(यहाँ अपना असली ईमेल लिखें)</em></div>
+                        <div><strong>मोबाइल:</strong> +91-XXXXXXXXXX</div>
+                        <div><strong>स्थान:</strong> उत्तर प्रदेश, भारत</div>
+                    </div>
+                `;
+            } else if (type === 'adsettings') {
+                const isHidden = document.body.classList.contains('ads-hidden');
+                titleEl.textContent = '⚙️ Ad Settings & Google AdSense गाइड';
+                bodyEl.innerHTML = `
+                    <div class="p-3 rounded-lg bg-blue-50 border border-blue-200 text-xs text-blue-900">
+                        <strong>प्रिंट-सेफ गारंटी:</strong> सभी विज्ञापन स्लॉट (<code>.ad-slot</code>) केवल स्क्रीन पर दिखते हैं। PDF डाउनलोड, JPG एक्सपोर्ट और प्रिंट करते समय ये अपने-आप पूरी तरह छिप जाते हैं।
+                    </div>
+                    <p class="text-xs"><strong>अपना AdSense कोड कैसे जोड़ें:</strong></p>
+                    <ol class="list-decimal list-inside text-xs space-y-1.5 text-slate-600">
+                        <li><code>index.html</code> फाइल को किसी टेक्स्ट एडिटर में खोलें।</li>
+                        <li><code>&lt;head&gt;</code> में दिए गए <code>adsbygoogle.js</code> स्क्रिप्ट से कमेंट हटाएँ और अपना <strong>ca-pub-XXXX</strong> डालें।</li>
+                        <li><code>#top-ad-slot</code> और <code>#bottom-ad-slot</code> के अंदर दिए गए <code>&lt;ins class="adsbygoogle"&gt;</code> कोड में अपना <strong>Slot ID</strong> पेस्ट करें।</li>
+                    </ol>
+                    <div class="pt-2">
+                        <button type="button" onclick="toggleAdPreview()" class="w-full py-2.5 rounded-xl text-xs font-bold ${isHidden ? 'bg-emerald-600 hover:bg-emerald-700 text-white' : 'bg-slate-800 hover:bg-slate-900 text-white'}">
+                            ${isHidden ? '👁️ विज्ञापन स्लॉट वापस दिखाएँ' : '🙈 विज्ञापन स्लॉट अभी छिपाएँ'}
+                        </button>
+                    </div>
+                `;
+            }
+
+            const m = document.getElementById('info-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeInfoModal() {
+            const m = document.getElementById('info-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        /* =========================================================
+           11. INITIALIZATION
+        ========================================================= */
+        window.addEventListener('DOMContentLoaded', () => {
+            loadWorkingDraft();
+            initDB();
+
+            inputIds.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.addEventListener('input', saveWorkingDraft);
+            });
+            richIds.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.addEventListener('input', saveWorkingDraft);
+            });
+        });
+    </script>
+</body>
+</html>
