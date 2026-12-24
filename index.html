@@ -2,7 +2,7 @@
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#1e3a8a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -182,8 +182,17 @@
 
     /* A4 Report Paper */
     .page-wrapper {
-      overflow-x: auto;
-      padding: 10px;
+      width: 100%;
+      overflow-x: hidden;
+      padding: 10px 6px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    #paper-scaler {
+      position: relative;
+      margin: 0 auto;
     }
 
     #report-paper {
@@ -197,6 +206,7 @@
       font-size: 13px;
       line-height: 1.55;
       overflow: visible;
+      transform-origin: top left;
     }
 
     .ref-row {
@@ -291,7 +301,7 @@
 
     #field_08 {
       width: 100%;
-      min-height: 175mm;
+      min-height: 135mm;
       border: none;
       outline: none;
       font-family: inherit;
@@ -452,11 +462,72 @@
       display: none;
     }
 
+
+    /* Mode Switcher */
+    .mode-switch {
+      display: inline-flex;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #f9fafb;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: #374151;
+      padding: 4px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .mode-btn.active {
+      background: #1e3a8a;
+      color: #ffffff;
+    }
+
+    /* Plain Page Report Mode */
+    #plain-section {
+      display: none;
+    }
+
+    #plain_title {
+      width: 100%;
+      border: none;
+      border-bottom: 1.5px solid #111827;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      text-align: center;
+      padding: 6px 4px;
+      margin-bottom: 10px;
+      background: transparent;
+      color: #000000;
+      outline: none;
+    }
+
+    #plain_report {
+      width: 100%;
+      min-height: 235mm;
+      border: none;
+      outline: none;
+      font-family: inherit;
+      font-size: 13px;
+      line-height: 1.6;
+      padding: 4px 2px;
+      background: transparent;
+      color: #000000;
+      resize: vertical;
+      overflow: visible;
+    }
+
     /* Print Styling (Native A4 PDF Print Preview) */
     @media print {
       @page {
         size: A4 portrait;
-        margin: 8mm;
+        margin: 5mm;
       }
 
       body {
@@ -476,25 +547,56 @@
       .page-wrapper {
         padding: 0 !important;
         overflow: visible !important;
+        display: block !important;
+      }
+
+      #paper-scaler {
+        width: auto !important;
+        height: auto !important;
       }
 
       #report-paper {
         width: 100% !important;
+        max-height: 285mm !important;
         min-height: auto !important;
         margin: 0 !important;
-        padding: 0 !important;
+        padding: 4mm 6mm !important;
         box-shadow: none !important;
+        transform: none !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+
+      .compact-row td {
+        padding: 2px 5px !important;
+        font-size: 10.5px !important;
+        line-height: 1.35 !important;
+      }
+
+      .summary-row td {
+        padding: 4px 6px !important;
       }
 
       .compact-input,
       .ref-input,
       .date-input,
       .sign-box input,
-      #field_08 {
+      #field_08,
+      #plain_report {
         overflow: visible !important;
-        line-height: 1.6 !important;
+        line-height: 1.45 !important;
         resize: none !important;
         border-bottom: none !important;
+      }
+
+      #field_08 {
+        min-height: 115mm !important;
+        max-height: 165mm !important;
+      }
+
+      #plain_report {
+        min-height: 235mm !important;
+        max-height: 250mm !important;
       }
     }
   </style>
@@ -522,7 +624,11 @@
   <!-- Text Formatting Bar -->
   <div class="format-bar">
     <div class="format-inner">
-      <span><strong>सारांश फॉन्ट:</strong></span>
+      <div class="mode-switch">
+        <button class="mode-btn active" id="btnModeTable" onclick="setMode('table')">📋 IGRS टेबल</button>
+        <button class="mode-btn" id="btnModePlain" onclick="setMode('plain')">📄 सादा पेज</button>
+      </div>
+      <span><strong>फॉन्ट:</strong></span>
       <button class="fmt-btn" onclick="changeFontSize(-1)">A-</button>
       <span id="fontSizeVal">13px</span>
       <button class="fmt-btn" onclick="changeFontSize(1)">A+</button>
@@ -540,7 +646,10 @@
 
   <!-- A4 Report Area -->
   <div class="page-wrapper">
-    <div id="report-paper">
+    <div id="paper-scaler">
+      <div id="report-paper">
+      <!-- IGRS 8-Row Table Section -->
+      <div id="igrs-section">
       <div class="ref-row">
         <span>आई०जी०आर०एस० सन्दर्भ संख्या –</span>
         <input type="text" id="ref_no" class="ref-input" placeholder="यहाँ सन्दर्भ संख्या टाइप करें" />
@@ -592,6 +701,13 @@
           </tr>
         </tbody>
       </table>
+      </div>
+
+      <!-- Plain Page (सादा पेज) Section -->
+      <div id="plain-section">
+        <input type="text" id="plain_title" placeholder="रिपोर्ट का शीर्षक लिखें (जैसे: आख्या / प्रार्थना पत्र / जांच रिपोर्ट)" />
+        <textarea id="plain_report" rows="28" placeholder="यहाँ सादे पेज पर अपनी पूरी रिपोर्ट टाइप करें..."></textarea>
+      </div>
 
       <div class="report-footer">
         <div class="date-box">
@@ -603,6 +719,7 @@
           <input type="text" id="off_post" value="पदनाम" />
           <input type="text" id="off_mob" value="मोबाइल नम्बर।" />
         </div>
+      </div>
       </div>
     </div>
   </div>
@@ -670,12 +787,25 @@
     const FIELDS = [
       'ref_no', 'field_01', 'field_02', 'field_03', 'field_04',
       'field_05', 'field_06', 'field_07', 'field_08',
+      'plain_title', 'plain_report',
       'report_date', 'off_name', 'off_post', 'off_mob'
     ];
 
     let fontSize = 13;
     let isBold = false;
     let isUnderline = false;
+    let currentMode = 'table';
+
+    function setMode(mode) {
+      currentMode = mode;
+      const isPlain = mode === 'plain';
+      document.getElementById('igrs-section').style.display = isPlain ? 'none' : 'block';
+      document.getElementById('plain-section').style.display = isPlain ? 'block' : 'none';
+      document.getElementById('btnModeTable').classList.toggle('active', !isPlain);
+      document.getElementById('btnModePlain').classList.toggle('active', isPlain);
+      saveDraft();
+      setTimeout(fitPaperToScreen, 50);
+    }
     const STORAGE_KEY_DRAFT = 'igrs_draft_v2';
     const STORAGE_KEY_REPORTS = 'igrs_saved_reports_v2';
 
@@ -691,10 +821,14 @@
 
     // Formatting Controls
     function applyFormatting() {
-      const f8 = document.getElementById('field_08');
-      f8.style.fontSize = fontSize + 'px';
-      f8.style.fontWeight = isBold ? '700' : '400';
-      f8.style.textDecoration = isUnderline ? 'underline' : 'none';
+      ['field_08', 'plain_report'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.style.fontSize = fontSize + 'px';
+          el.style.fontWeight = isBold ? '700' : '400';
+          el.style.textDecoration = isUnderline ? 'underline' : 'none';
+        }
+      });
       document.getElementById('fontSizeVal').textContent = fontSize + 'px';
       document.getElementById('btnBold').classList.toggle('active', isBold);
       document.getElementById('btnUnderline').classList.toggle('active', isUnderline);
@@ -716,7 +850,7 @@
 
     // Form Data Helpers
     function getFormData() {
-      const data = { fontSize, isBold, isUnderline };
+      const data = { fontSize, isBold, isUnderline, currentMode };
       FIELDS.forEach(id => { data[id] = document.getElementById(id).value; });
       return data;
     }
@@ -729,6 +863,7 @@
       if (data.fontSize) fontSize = data.fontSize;
       isBold = !!data.isBold;
       isUnderline = !!data.isUnderline;
+      setMode(data.currentMode || 'table');
       applyFormatting();
     }
 
@@ -761,7 +896,7 @@
     function saveReport() {
       const list = getReports();
       const data = getFormData();
-      const title = data.ref_no || data.field_01 || ('रिपोर्ट #' + (list.length + 1));
+      const title = (currentMode === 'plain' ? data.plain_title : data.ref_no) || data.field_01 || ('रिपोर्ट #' + (list.length + 1));
       list.unshift({
         id: Date.now(),
         title: title.slice(0, 40),
@@ -843,6 +978,12 @@
         onclone: (clonedDoc) => {
           const clonedPaper = clonedDoc.getElementById('report-paper');
           clonedPaper.style.boxShadow = 'none';
+          clonedPaper.style.transform = 'none';
+          const clonedScaler = clonedDoc.getElementById('paper-scaler');
+          if (clonedScaler) {
+            clonedScaler.style.width = 'auto';
+            clonedScaler.style.height = 'auto';
+          }
           const inputs = clonedPaper.querySelectorAll('input, textarea');
           inputs.forEach(el => {
             const div = clonedDoc.createElement('div');
@@ -858,7 +999,7 @@
             div.style.whiteSpace = 'pre-wrap';
             div.style.wordBreak = 'break-word';
             div.style.overflow = 'visible';
-            div.style.minHeight = el.id === 'field_08' ? '160mm' : 'auto';
+            div.style.minHeight = el.id === 'field_08' ? '125mm' : (el.id === 'plain_report' ? '220mm' : 'auto');
             div.textContent = el.value || '';
             el.parentNode.replaceChild(div, el);
           });
@@ -951,7 +1092,7 @@
         body.textContent = 'आपकी टाइप की गई सभी रिपोर्ट्स और जानकारी केवल आपके अपने डिवाइस (ब्राउज़र localStorage) में सुरक्षित रहती हैं। किसी भी बाहरी सर्वर पर डेटा नहीं भेजा जाता।';
       } else {
         title.textContent = 'Contact Us';
-        body.textContent = 'संपर्क या सुझाव के लिए अपने ईमेल पते को यहाँ जोड़ें।';
+        body.textContent = 'संपर्क या सुझाव के लिए मोबाइल नम्बर: 8090272648 (Rashid Mansoori)';
       }
       openModal('infoModal');
     }
@@ -961,8 +1102,39 @@
       document.getElementById(id).addEventListener('input', saveDraft);
     });
 
+    // Auto-fit A4 paper to mobile screen width
+    function fitPaperToScreen() {
+      const wrapper = document.querySelector('.page-wrapper');
+      const scaler = document.getElementById('paper-scaler');
+      const paper = document.getElementById('report-paper');
+      if (!wrapper || !scaler || !paper) return;
+
+      paper.style.transform = 'none';
+      const availableWidth = wrapper.clientWidth - 12;
+      const paperWidth = paper.offsetWidth;
+      const paperHeight = paper.offsetHeight;
+
+      if (availableWidth < paperWidth) {
+        const scale = availableWidth / paperWidth;
+        paper.style.transform = `scale(${scale})`;
+        scaler.style.width = `${paperWidth * scale}px`;
+        scaler.style.height = `${paperHeight * scale}px`;
+      } else {
+        paper.style.transform = 'none';
+        scaler.style.width = `${paperWidth}px`;
+        scaler.style.height = 'auto';
+      }
+    }
+
+    window.addEventListener('resize', fitPaperToScreen);
+    window.addEventListener('load', fitPaperToScreen);
+    document.querySelectorAll('textarea').forEach(el => {
+      el.addEventListener('input', fitPaperToScreen);
+    });
+
     loadDraft();
     updateSavedCount();
+    setTimeout(fitPaperToScreen, 100);
   </script>
 </body>
 </html>
