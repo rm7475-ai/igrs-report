@@ -1189,12 +1189,9 @@
 
     loadDraft();
     updateSavedCount();
-    setTimeout(fitPaperToScreen, 100);
-  </script>
-</body>
-</html> 
-function toggleJustify() { isJustified = !isJustified; applyFormatting(); }
-
+    setTimeout(fitPaperToScreen, 100)
+function toggleJustify() { 
+isJustified = !isJustified; applyFormatting(); }
 const undoStack = [];
 let lastActiveField = null;
 function recordUndo(el) {
@@ -1234,3 +1231,6 @@ document.addEventListener('keydown', (e) => {
     toggleJustify();
   }
 });
+</script>
+</body>
+</html>
