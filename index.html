@@ -1192,4 +1192,45 @@
     setTimeout(fitPaperToScreen, 100);
   </script>
 </body>
-</html>
+</html> 
+function toggleJustify() { isJustified = !isJustified; applyFormatting(); }
+
+const undoStack = [];
+let lastActiveField = null;
+function recordUndo(el) {
+  if (!el || !FIELDS.includes(el.id)) return;
+  if (undoStack.length > 0) {
+    const top = undoStack[undoStack.length - 1];
+    if (top.id === el.id && top.value === el.value) return;
+  }
+  undoStack.push({ id: el.id, value: el.value });
+  if (undoStack.length > 100) undoStack.shift();
+}
+
+function undoText() {
+  const targetEl = (lastActiveField && document.getElementById(lastActiveField)) ||
+                   document.getElementById(currentMode === 'plain' ? 'plain_report' : 'field_08');
+  if (undoStack.length > 1) {
+    undoStack.pop();
+    const prev = undoStack[undoStack.length - 1];
+    const el = document.getElementById(prev.id);
+    if (el) {
+      el.value = prev.value;
+      el.focus();
+      saveDraft();
+      showToast('Undo हो गया!');
+      return;
+    }
+  }
+  try {
+    targetEl.focus();
+    document.execCommand('undo');
+  } catch (e) {}
+}
+
+document.addEventListener('keydown', (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'j') {
+    e.preventDefault();
+    toggleJustify();
+  }
+});
