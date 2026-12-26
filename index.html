@@ -749,7 +749,13 @@
     <a onclick="openInfoModal('privacy')">Privacy Policy</a> |
     <a onclick="openInfoModal('contact')">Contact Us</a>
     <div style="margin-top:4px;">सभी रिपोर्ट्स आपके डिवाइस में स्थानीय रूप से सेव होती हैं।</div>
-    <div style="margin-top:4px; font-weight:700; color:#1e3a8a;">App By: Rashid Mansoori</div>
+    <div style="margin-top:10px; display:flex; align-items:center; justify-content:center; gap:10px;">
+      <img src="photo.png" alt="Rashid Mansoori" style="width:48px; height:48px; border-radius:50%; object-fit:cover; border:2px solid #1e3a8a;" />
+      <div style="text-align:left; line-height:1.4;">
+        <div style="font-weight:700; color:#1e3a8a; font-size:13.5px;">App By: Rashid Mansoori</div>
+        <div style="font-size:12px; color:#374151;">संपर्क: 8090272648</div>
+      </div>
+    </div>
   </div>
 
   <!-- Saved Reports Modal (100+ reports) -->
@@ -1147,7 +1153,13 @@
         body.textContent = 'आपकी टाइप की गई सभी रिपोर्ट्स और जानकारी केवल आपके अपने डिवाइस (ब्राउज़र localStorage) में सुरक्षित रहती हैं। किसी भी बाहरी सर्वर पर डेटा नहीं भेजा जाता।';
       } else {
         title.textContent = 'Contact Us';
-        body.textContent = 'संपर्क या सुझाव के लिए मोबाइल नम्बर: 8090272648 (Rashid Mansoori)';
+        body.innerHTML = `
+          <div style="text-align:center; padding:8px 0;">
+            <img src="photo.png" alt="Rashid Mansoori" style="width:90px; height:90px; border-radius:50%; object-fit:cover; border:3px solid #1e3a8a; margin-bottom:10px;" />
+            <div style="font-weight:700; font-size:15px; color:#1e3a8a;">Rashid Mansoori</div>
+            <div style="margin-top:4px;">संपर्क या सुझाव के लिए मोबाइल नम्बर: <strong>8090272648</strong></div>
+          </div>
+        `;
       }
       openModal('infoModal');
     }
