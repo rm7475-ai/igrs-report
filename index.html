@@ -183,13 +183,16 @@
       display: none !important;
     }
 
-    /* A4 Report Paper */
+    /* A4 Report Paper - Single Finger Scroll */
     .page-wrapper {
       width: 100%;
-      overflow-x: hidden;
+      overflow-x: auto;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-x pan-y;
       padding: 10px 6px;
       display: flex;
-      justify-content: center;
+      justify-content: flex-start;
       align-items: flex-start;
     }
 
@@ -535,6 +538,7 @@
       justify-content: flex-end;
       gap: 8px;
       margin-bottom: 8px;
+      flex-wrap: wrap;
     }
 
     .page-badge {
@@ -652,9 +656,9 @@
         <button class="mode-btn" id="btnModePlain" onclick="setMode('plain')">📄 सादा पेज (5+ पेज)</button>
       </div>
       <span><strong>फॉन्ट:</strong></span>
-      <button class="fmt-btn" onmousedown="event.preventDefault()" onclick="changeFontSize(-1)">A-</button>
+      <button class="fmt-btn" type="button" onmousedown="event.preventDefault()" ontouchstart="event.preventDefault(); changeFontSize(-1);">A-</button>
       <span id="fontSizeVal">13px</span>
-      <button class="fmt-btn" onmousedown="event.preventDefault()" onclick="changeFontSize(1)">A+</button>
+      <button class="fmt-btn" type="button" onmousedown="event.preventDefault()" ontouchstart="event.preventDefault(); changeFontSize(1);">A+</button>
       <button class="fmt-btn" id="btnBold" onmousedown="event.preventDefault()" onclick="toggleBold()"><strong>B</strong></button>
       <button class="fmt-btn" id="btnUnderline" onmousedown="event.preventDefault()" onclick="toggleUnderline()"><u>U</u></button>
       <button class="fmt-btn" id="btnJustify" type="button" onmousedown="event.preventDefault()" onclick="toggleJustify()" title="Justify (Ctrl+J)" aria-label="Justify">
@@ -737,6 +741,7 @@
       <div id="plain-section">
         <div class="plain-page-tools">
           <span class="page-badge" id="plainPageCount">अनुमानित पेज: 1 / 5+</span>
+          <button type="button" class="fmt-btn" onclick="expandPlainPages(-1)">- 1 पेज घटाएँ</button>
           <button type="button" class="fmt-btn" onclick="expandPlainPages(1)">+ 1 पेज बढ़ाएँ</button>
           <button type="button" class="fmt-btn" onclick="setPlainPages(5)">5 पेज सेट करें</button>
         </div>
@@ -952,6 +957,10 @@
           }
           document.getElementById('fontSizeVal').textContent = newSize + 'px';
           saveDraft();
+          // Font badalne ke baad keypad na khule
+          if (document.activeElement && document.activeElement.classList.contains('rich-editor')) {
+            document.activeElement.blur();
+          }
           return;
         }
       }
@@ -959,6 +968,10 @@
       // यदि कुछ सिलेक्ट नहीं किया है, तो डिफ़ॉल्ट साइज बदलेगा
       fontSize = Math.min(24, Math.max(9, fontSize + delta));
       applyFormatting();
+      // Font badalne ke baad keypad na khule
+      if (document.activeElement && document.activeElement.classList.contains('rich-editor')) {
+        document.activeElement.blur();
+      }
     }
 
     function toggleBold() {
