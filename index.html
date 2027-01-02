@@ -883,6 +883,8 @@
       const isPlain = mode === 'plain';
       document.getElementById('igrs-section').style.display = isPlain ? 'none' : 'block';
       document.getElementById('plain-section').style.display = isPlain ? 'block' : 'none';
+      const footer = document.querySelector('.report-footer');
+      if (footer) footer.style.display = isPlain ? 'none' : 'flex';
       document.getElementById('btnModeTable').classList.toggle('active', !isPlain);
       document.getElementById('btnModePlain').classList.toggle('active', isPlain);
       if (isPlain) updatePlainPageBadge();
