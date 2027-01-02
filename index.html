@@ -285,13 +285,12 @@
       outline: none;
       font-family: inherit;
       font-size: 11.5px;
-      line-height: 1.55;
+      line-height: 1.4;
       padding: 2px 3px;
       background: transparent;
       color: #000000;
-      resize: vertical;
-      min-height: 22px;
-      overflow: visible;
+      resize: none;
+      overflow-y: auto;
     }
 
     #field_07 {
@@ -890,8 +889,9 @@
     function openModal(id) { document.getElementById(id).classList.add('open'); }
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
-    // Formatting Controls (Columns 01-07, 08 & Plain Page)
+    // Formatting Controls (Sirf text/font size badlega, page size fix rahega)
     function applyFormatting() {
+      // Column 01 to 07 ke sirf text input boxes
       const compactIds = ['field_01', 'field_02', 'field_03', 'field_04', 'field_05', 'field_06', 'field_07'];
       const compactSize = Math.max(8, fontSize - 1.5);
 
@@ -902,10 +902,7 @@
         }
       });
 
-      document.querySelectorAll('.compact-row td').forEach(td => {
-        td.style.fontSize = compactSize + 'px';
-      });
-
+      // Column 08 aur Plain Page ka sirf text
       ['field_08', 'plain_report'].forEach(id => {
         const el = document.getElementById(id);
         if (el) {
