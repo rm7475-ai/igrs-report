@@ -282,26 +282,6 @@
       width: 44%;
     }
 
-    .compact-input {
-      width: 100%;
-      border: none;
-      outline: none;
-      font-family: inherit;
-      font-size: 11.5px;
-      line-height: 1.4;
-      padding: 2px 3px;
-      background: transparent;
-      color: #000000;
-      resize: none;
-      overflow-y: auto;
-    }
-
-    #field_07 {
-      height: 28px;
-      min-height: 28px;
-      max-height: 60px;
-    }
-
     /* Rich Editor for Selection-Based Formatting */
     .rich-editor {
       width: 100%;
@@ -319,7 +299,24 @@
       overflow: visible;
     }
 
-    .rich-editor:empty:before {
+    .compact-rich {
+      width: 100%;
+      min-height: 28px;
+      border: none;
+      outline: none;
+      font-family: inherit;
+      font-size: 11.5px;
+      line-height: 1.4;
+      padding: 2px 3px;
+      background: transparent;
+      color: #000000;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      overflow: visible;
+    }
+
+    .rich-editor:empty:before,
+    .compact-rich:empty:before {
       content: attr(data-placeholder);
       color: #9ca3af;
     }
@@ -607,11 +604,11 @@
         padding: 4px 6px !important;
       }
 
-      .compact-input,
       .ref-input,
       .date-input,
       .sign-box input,
-      .rich-editor {
+      .rich-editor,
+      .compact-rich {
         overflow: visible !important;
         height: auto !important;
         line-height: 1.45 !important;
@@ -619,7 +616,8 @@
         border-bottom: none !important;
       }
 
-      .rich-editor:empty:before {
+      .rich-editor:empty:before,
+      .compact-rich:empty:before {
         content: "";
       }
     }
@@ -694,37 +692,37 @@
           <tr class="compact-row">
             <td class="col-num">01</td>
             <td class="col-label">आवेदक/शिकायतकर्ता का नाम/पिता का नाम व पता व मो०नम्बर</td>
-            <td class="col-input"><textarea id="field_01" class="compact-input" rows="2" placeholder="यहाँ लिखें..."></textarea></td>
+            <td class="col-input"><div id="field_01" contenteditable="true" class="compact-rich rich-editor" data-placeholder="यहाँ लिखें..."></div></td>
           </tr>
           <tr class="compact-row">
             <td class="col-num">02</td>
             <td class="col-label">जांच करने वाले जांच अधिकारी का नाम व पदनाम व मोबाइल नम्बर</td>
-            <td class="col-input"><textarea id="field_02" class="compact-input" rows="2" placeholder="यहाँ लिखें..."></textarea></td>
+            <td class="col-input"><div id="field_02" contenteditable="true" class="compact-rich rich-editor" data-placeholder="यहाँ लिखें..."></div></td>
           </tr>
           <tr class="compact-row">
             <td class="col-num">03</td>
             <td class="col-label">अभिलेखीय साक्ष्य/शिकायतकर्ता का बयान व जांच के समय का जी०पी०एस० फोटो</td>
-            <td class="col-input"><textarea id="field_03" class="compact-input" rows="2" placeholder="यहाँ लिखें..."></textarea></td>
+            <td class="col-input"><div id="field_03" contenteditable="true" class="compact-rich rich-editor" data-placeholder="यहाँ लिखें..."></div></td>
           </tr>
           <tr class="compact-row">
             <td class="col-num">04</td>
             <td class="col-label">स्पॉट मेमो जिसमें दो स्वतंत्र गवाहों के बयान व मोबाइल नम्बर अंकित हो (बयान में जांच अधिकारी के हस्ताक्षर अनिवार्य है।)</td>
-            <td class="col-input"><textarea id="field_04" class="compact-input" rows="2" placeholder="यहाँ लिखें..."></textarea></td>
+            <td class="col-input"><div id="field_04" contenteditable="true" class="compact-rich rich-editor" data-placeholder="यहाँ लिखें..."></div></td>
           </tr>
           <tr class="compact-row">
             <td class="col-num">05</td>
             <td class="col-label">कार्यवाही का विवरण/प्रस्तावित कार्यवाही का विवरण।</td>
-            <td class="col-input"><textarea id="field_05" class="compact-input" rows="1" placeholder="यहाँ लिखें..."></textarea></td>
+            <td class="col-input"><div id="field_05" contenteditable="true" class="compact-rich rich-editor" data-placeholder="यहाँ लिखें..."></div></td>
           </tr>
           <tr class="compact-row">
             <td class="col-num">06</td>
             <td class="col-label">यदि मामला न्यायालय में विचाराधीन हो तो न्यायालय का नाम व वाद संख्या व पेशी दिनांक।</td>
-            <td class="col-input"><textarea id="field_06" class="compact-input" rows="2" placeholder="यहाँ लिखें..."></textarea></td>
+            <td class="col-input"><div id="field_06" contenteditable="true" class="compact-rich rich-editor" data-placeholder="यहाँ लिखें..."></div></td>
           </tr>
           <tr class="compact-row">
             <td class="col-num">07</td>
             <td class="col-label">यदि आवश्यकतानुसार कार्यवाही की गयी हो तो उसका विवरण।</td>
-            <td class="col-input"><textarea id="field_07" class="compact-input" rows="1" placeholder="यहाँ लिखें..."></textarea></td>
+            <td class="col-input"><div id="field_07" contenteditable="true" class="compact-rich rich-editor" data-placeholder="यहाँ लिखें..."></div></td>
           </tr>
           <tr class="summary-row">
             <td class="col-num">08</td>
@@ -780,6 +778,7 @@
       <div style="text-align:left; line-height:1.4;">
         <div style="font-weight:700; color:#1e3a8a; font-size:13.5px;">App By: Rashid Mansoori</div>
         <div style="font-size:12px; color:#374151;">संपर्क: 8090272648</div>
+        <div style="font-size:12px; color:#374151;">ईमेल: <a href="mailto:rm7475@gmail.com" style="color:#1e3a8a; text-decoration:none;">rm7475@gmail.com</a></div>
       </div>
     </div>
   </div>
@@ -835,7 +834,11 @@
       'plain_title', 'plain_report',
       'report_date', 'off_name', 'off_post', 'off_mob'
     ];
-    const RICH_FIELDS = ['field_08', 'plain_report'];
+    const RICH_FIELDS = [
+      'field_01', 'field_02', 'field_03', 'field_04',
+      'field_05', 'field_06', 'field_07', 'field_08',
+      'plain_report'
+    ];
 
     let fontSize = 13;
     let isBold = false;
@@ -917,10 +920,13 @@
 
       compactIds.forEach(id => {
         const el = document.getElementById(id);
-        if (el) el.style.fontSize = compactSize + 'px';
+        if (el) {
+          el.style.fontSize = compactSize + 'px';
+          el.style.textAlign = isJustified ? 'justify' : 'left';
+        }
       });
 
-      RICH_FIELDS.forEach(id => {
+      ['field_08', 'plain_report'].forEach(id => {
         const el = document.getElementById(id);
         if (el) {
           el.style.fontSize = fontSize + 'px';
@@ -1103,7 +1109,7 @@
     function saveReport() {
       const list = getReports();
       const data = getFormData();
-      const title = (currentMode === 'plain' ? data.plain_title : data.ref_no) || data.field_01 || ('रिपोर्ट #' + (list.length + 1));
+      const title = (currentMode === 'plain' ? data.plain_title : data.ref_no) || (document.getElementById('field_01').innerText || '') || ('रिपोर्ट #' + (list.length + 1));
       list.unshift({
         id: Date.now(),
         title: title.slice(0, 40),
@@ -1326,6 +1332,7 @@
             <img src="photo.png" alt="Rashid Mansoori" style="width:90px; height:90px; border-radius:50%; object-fit:cover; border:3px solid #1e3a8a; margin-bottom:10px;" />
             <div style="font-weight:700; font-size:15px; color:#1e3a8a;">Rashid Mansoori</div>
             <div style="margin-top:4px;">संपर्क या सुझाव के लिए मोबाइल नम्बर: <strong>8090272648</strong></div>
+            <div style="margin-top:4px;">ईमेल: <a href="mailto:rm7475@gmail.com" style="color:#1e3a8a; font-weight:600; text-decoration:none;">rm7475@gmail.com</a></div>
           </div>
         `;
       }
@@ -1374,7 +1381,7 @@
 
     window.addEventListener('resize', fitPaperToScreen);
     window.addEventListener('load', fitPaperToScreen);
-    document.querySelectorAll('textarea, .rich-editor').forEach(el => {
+    document.querySelectorAll('.rich-editor').forEach(el => {
       el.addEventListener('input', fitPaperToScreen);
     });
 
