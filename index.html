@@ -656,9 +656,9 @@
         <button class="mode-btn" id="btnModePlain" onclick="setMode('plain')">📄 सादा पेज (5+ पेज)</button>
       </div>
       <span><strong>फॉन्ट:</strong></span>
-      <button class="fmt-btn" type="button" onmousedown="event.preventDefault()" ontouchstart="event.preventDefault(); changeFontSize(-1);">A-</button>
+      <button class="fmt-btn" type="button" onmousedown="event.preventDefault()" onclick="changeFontSize(-1)">A-</button>
       <span id="fontSizeVal">13px</span>
-      <button class="fmt-btn" type="button" onmousedown="event.preventDefault()" ontouchstart="event.preventDefault(); changeFontSize(1);">A+</button>
+      <button class="fmt-btn" type="button" onmousedown="event.preventDefault()" onclick="changeFontSize(1)">A+</button>
       <button class="fmt-btn" id="btnBold" onmousedown="event.preventDefault()" onclick="toggleBold()"><strong>B</strong></button>
       <button class="fmt-btn" id="btnUnderline" onmousedown="event.preventDefault()" onclick="toggleUnderline()"><u>U</u></button>
       <button class="fmt-btn" id="btnJustify" type="button" onmousedown="event.preventDefault()" onclick="toggleJustify()" title="Justify (Ctrl+J)" aria-label="Justify">
@@ -935,19 +935,23 @@
       saveDraft();
     }
 
-    // केवल सिलेक्ट किए गए टेक्स्ट का साइज घटाएँ/बढ़ाएँ
+    // केवल सिलेक्ट किए गए टेक्स्ट का साइज घटाएँ/बढ़ाएँ (बिना पेज जंप किए)
     function changeFontSize(delta) {
+      const scrollY = window.scrollY;
       const sel = window.getSelection();
+
       if (sel && !sel.isCollapsed && sel.rangeCount > 0) {
         const range = sel.getRangeAt(0);
         const container = range.commonAncestorContainer;
         const elContainer = container.nodeType === 3 ? container.parentElement : container;
+
         if (elContainer && elContainer.closest('.rich-editor')) {
           const span = document.createElement('span');
           const currentEl = sel.anchorNode.nodeType === 3 ? sel.anchorNode.parentElement : sel.anchorNode;
           const currentSize = parseFloat(window.getComputedStyle(currentEl).fontSize) || fontSize;
           const newSize = Math.min(32, Math.max(8, currentSize + delta));
           span.style.fontSize = newSize + 'px';
+
           try {
             range.surroundContents(span);
           } catch (e) {
@@ -955,23 +959,24 @@
             span.appendChild(frag);
             range.insertNode(span);
           }
+
+          // नया सिलेक्शन बनाए रखें ताकि दोबारा A+/A- दबा सकें
+          const newRange = document.createRange();
+          newRange.selectNodeContents(span);
+          sel.removeAllRanges();
+          sel.addRange(newRange);
+
           document.getElementById('fontSizeVal').textContent = newSize + 'px';
           saveDraft();
-          // Font badalne ke baad keypad na khule
-          if (document.activeElement && document.activeElement.classList.contains('rich-editor')) {
-            document.activeElement.blur();
-          }
+          window.scrollTo({ top: scrollY, behavior: 'instant' });
           return;
         }
       }
 
-      // यदि कुछ सिलेक्ट नहीं किया है, तो डिफ़ॉल्ट साइज बदलेगा
+      // यदि कुछ सिलेक्ट नहीं है तो डिफ़ॉल्ट साइज बदलेगा
       fontSize = Math.min(24, Math.max(9, fontSize + delta));
       applyFormatting();
-      // Font badalne ke baad keypad na khule
-      if (document.activeElement && document.activeElement.classList.contains('rich-editor')) {
-        document.activeElement.blur();
-      }
+      window.scrollTo({ top: scrollY, behavior: 'instant' });
     }
 
     function toggleBold() {
@@ -1371,53 +1376,7 @@
     window.addEventListener('load', fitPaperToScreen);
     document.querySelectorAll('textarea, .rich-editor').forEach(el => {
       el.addEventListener('input', fitPaperToScreen);
-    });      <button class="fmt-btn" type="button" onmousedown="event.preventDefault()" onclick="changeFontSize(-1)">A-</button>
-      <span id="fontSizeVal">13px</span>
-      <button class="fmt-btn" type="button" onmousedown="event.preventDefault()" onclick="changeFontSize(1)">A+</button>
-
-    // केवल सिलेक्ट किए गए टेक्स्ट का साइज घटाएँ/बढ़ाएँ (बिना पेज जंप किए)
-    function changeFontSize(delta) {
-      const scrollY = window.scrollY;
-      const sel = window.getSelection();
-
-      if (sel && !sel.isCollapsed && sel.rangeCount > 0) {
-        const range = sel.getRangeAt(0);
-        const container = range.commonAncestorContainer;
-        const elContainer = container.nodeType === 3 ? container.parentElement : container;
-
-        if (elContainer && elContainer.closest('.rich-editor')) {
-          const span = document.createElement('span');
-          const currentEl = sel.anchorNode.nodeType === 3 ? sel.anchorNode.parentElement : sel.anchorNode;
-          const currentSize = parseFloat(window.getComputedStyle(currentEl).fontSize) || fontSize;
-          const newSize = Math.min(32, Math.max(8, currentSize + delta));
-          span.style.fontSize = newSize + 'px';
-
-          try {
-            range.surroundContents(span);
-          } catch (e) {
-            const frag = range.extractContents();
-            span.appendChild(frag);
-            range.insertNode(span);
-          }
-
-          // नया सिलेक्शन बनाए रखें ताकि दोबारा A+/A- दबा सकें
-          const newRange = document.createRange();
-          newRange.selectNodeContents(span);
-          sel.removeAllRanges();
-          sel.addRange(newRange);
-
-          document.getElementById('fontSizeVal').textContent = newSize + 'px';
-          saveDraft();
-          window.scrollTo({ top: scrollY, behavior: 'instant' });
-          return;
-        }
-      }
-
-      // यदि कुछ सिलेक्ट नहीं है तो डिफ़ॉल्ट साइज बदलेगा
-      fontSize = Math.min(24, Math.max(9, fontSize + delta));
-      applyFormatting();
-      window.scrollTo({ top: scrollY, behavior: 'instant' });
-    }
+    });
 
     loadDraft();
     updateSavedCount();
