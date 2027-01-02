@@ -299,19 +299,8 @@
       max-height: 60px;
     }
 
-    /* Row 08: Summary */
-    .summary-row td {
-      padding: 6px 8px;
-    }
-
-    .summary-title {
-      font-weight: 700;
-      font-size: 13px;
-      margin-bottom: 6px;
-      display: block;
-    }
-
-    #field_08 {
+    /* Rich Editor for Selection-Based Formatting */
+    .rich-editor {
       width: 100%;
       min-height: 135mm;
       border: none;
@@ -322,8 +311,26 @@
       padding: 4px 2px;
       background: transparent;
       color: #000000;
-      resize: vertical;
+      white-space: pre-wrap;
+      word-wrap: break-word;
       overflow: visible;
+    }
+
+    .rich-editor:empty:before {
+      content: attr(data-placeholder);
+      color: #9ca3af;
+    }
+
+    /* Row 08: Summary */
+    .summary-row td {
+      padding: 6px 8px;
+    }
+
+    .summary-title {
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 6px;
+      display: block;
     }
 
     /* Footer Signature Section */
@@ -520,18 +527,7 @@
     }
 
     #plain_report {
-      width: 100%;
       min-height: 235mm;
-      border: none;
-      outline: none;
-      font-family: inherit;
-      font-size: 13px;
-      line-height: 1.6;
-      padding: 4px 2px;
-      background: transparent;
-      color: #000000;
-      resize: vertical;
-      overflow: visible;
     }
 
     .plain-page-tools {
@@ -611,13 +607,16 @@
       .ref-input,
       .date-input,
       .sign-box input,
-      #field_08,
-      #plain_report {
+      .rich-editor {
         overflow: visible !important;
         height: auto !important;
         line-height: 1.45 !important;
         resize: none !important;
         border-bottom: none !important;
+      }
+
+      .rich-editor:empty:before {
+        content: "";
       }
     }
   </style>
@@ -653,12 +652,12 @@
         <button class="mode-btn" id="btnModePlain" onclick="setMode('plain')">📄 सादा पेज (5+ पेज)</button>
       </div>
       <span><strong>फॉन्ट:</strong></span>
-      <button class="fmt-btn" onclick="changeFontSize(-1)">A-</button>
+      <button class="fmt-btn" onmousedown="event.preventDefault()" onclick="changeFontSize(-1)">A-</button>
       <span id="fontSizeVal">13px</span>
-      <button class="fmt-btn" onclick="changeFontSize(1)">A+</button>
-      <button class="fmt-btn" id="btnBold" onclick="toggleBold()"><strong>B</strong></button>
-      <button class="fmt-btn" id="btnUnderline" onclick="toggleUnderline()"><u>U</u></button>
-      <button class="fmt-btn" id="btnJustify" type="button" onclick="toggleJustify()" title="Justify (Ctrl+J)" aria-label="Justify">
+      <button class="fmt-btn" onmousedown="event.preventDefault()" onclick="changeFontSize(1)">A+</button>
+      <button class="fmt-btn" id="btnBold" onmousedown="event.preventDefault()" onclick="toggleBold()"><strong>B</strong></button>
+      <button class="fmt-btn" id="btnUnderline" onmousedown="event.preventDefault()" onclick="toggleUnderline()"><u>U</u></button>
+      <button class="fmt-btn" id="btnJustify" type="button" onmousedown="event.preventDefault()" onclick="toggleJustify()" title="Justify (Ctrl+J)" aria-label="Justify">
         <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
           <rect x="1" y="2" width="14" height="1.8" rx="0.9"/>
           <rect x="1" y="5.7" width="14" height="1.8" rx="0.9"/>
@@ -666,13 +665,12 @@
           <rect x="1" y="13.1" width="14" height="1.8" rx="0.9"/>
         </svg>
       </button>
-      <button class="fmt-btn" id="btnUndo" type="button" onclick="undoText()" title="Undo (Ctrl+Z)" style="margin-left:auto;">↩️ Undo</button>
+      <button class="fmt-btn" id="btnUndo" type="button" onmousedown="event.preventDefault()" onclick="undoText()" title="Undo (Ctrl+Z)" style="margin-left:auto;">↩️ Undo</button>
     </div>
   </div>
 
   <!-- Top Ad Slot (Print-Safe) -->
   <div class="ad-slot" id="adTop">
-    <!-- Google AdSense कोड यहाँ पेस्ट करें -->
     विज्ञापन स्थान (Top Banner Ad - प्रिंट/PDF में नहीं दिखेगा)
   </div>
 
@@ -728,7 +726,7 @@
             <td class="col-num">08</td>
             <td colspan="2">
               <span class="summary-title">जांच का सारांशः–</span>
-              <textarea id="field_08" rows="18" placeholder="यहाँ पूरी जांच आख्या का सारांश टाइप करें..."></textarea>
+              <div id="field_08" contenteditable="true" class="rich-editor" data-placeholder="यहाँ पूरी जांच आख्या का सारांश टाइप करें..."></div>
             </td>
           </tr>
         </tbody>
@@ -743,7 +741,7 @@
           <button type="button" class="fmt-btn" onclick="setPlainPages(5)">5 पेज सेट करें</button>
         </div>
         <input type="text" id="plain_title" placeholder="रिपोर्ट का शीर्षक लिखें (जैसे: आख्या / प्रार्थना पत्र / जांच रिपोर्ट)" />
-        <textarea id="plain_report" rows="28" placeholder="यहाँ सादे पेज पर अपनी पूरी रिपोर्ट (1 से 5 या अधिक पेज तक) टाइप करें..."></textarea>
+        <div id="plain_report" contenteditable="true" class="rich-editor" data-placeholder="यहाँ सादे पेज पर अपनी पूरी रिपोर्ट (1 से 5 या अधिक पेज तक) टाइप करें..."></div>
       </div>
 
       <div class="report-footer">
@@ -763,7 +761,6 @@
 
   <!-- Bottom Ad Slot (Print-Safe) -->
   <div class="ad-slot" id="adBottom">
-    <!-- Google AdSense कोड यहाँ पेस्ट करें -->
     विज्ञापन स्थान (Bottom Banner Ad - प्रिंट/PDF में नहीं दिखेगा)
   </div>
 
@@ -833,6 +830,7 @@
       'plain_title', 'plain_report',
       'report_date', 'off_name', 'off_post', 'off_mob'
     ];
+    const RICH_FIELDS = ['field_08', 'plain_report'];
 
     let fontSize = 13;
     let isBold = false;
@@ -840,6 +838,22 @@
     let isJustified = false;
     let currentMode = 'table';
     let plainPages = 1;
+
+    function getFieldContent(id) {
+      const el = document.getElementById(id);
+      if (!el) return '';
+      return RICH_FIELDS.includes(id) ? el.innerHTML : el.value;
+    }
+
+    function setFieldContent(id, val) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (RICH_FIELDS.includes(id)) {
+        el.innerHTML = val || '';
+      } else {
+        el.value = val || '';
+      }
+    }
 
     function updatePlainPageBadge() {
       const el = document.getElementById('plain_report');
@@ -891,24 +905,18 @@
 
     // Formatting Controls (Sirf text/font size badlega, page size fix rahega)
     function applyFormatting() {
-      // Column 01 to 07 ke sirf text input boxes
       const compactIds = ['field_01', 'field_02', 'field_03', 'field_04', 'field_05', 'field_06', 'field_07'];
       const compactSize = Math.max(8, fontSize - 1.5);
 
       compactIds.forEach(id => {
         const el = document.getElementById(id);
-        if (el) {
-          el.style.fontSize = compactSize + 'px';
-        }
+        if (el) el.style.fontSize = compactSize + 'px';
       });
 
-      // Column 08 aur Plain Page ka sirf text
-      ['field_08', 'plain_report'].forEach(id => {
+      RICH_FIELDS.forEach(id => {
         const el = document.getElementById(id);
         if (el) {
           el.style.fontSize = fontSize + 'px';
-          el.style.fontWeight = isBold ? '700' : '400';
-          el.style.textDecoration = isUnderline ? 'underline' : 'none';
           el.style.textAlign = isJustified ? 'justify' : 'left';
         }
       });
@@ -920,13 +928,67 @@
       saveDraft();
     }
 
+    // केवल सिलेक्ट किए गए टेक्स्ट का साइज घटाएँ/बढ़ाएँ
     function changeFontSize(delta) {
+      const sel = window.getSelection();
+      if (sel && !sel.isCollapsed && sel.rangeCount > 0) {
+        const range = sel.getRangeAt(0);
+        const container = range.commonAncestorContainer;
+        const elContainer = container.nodeType === 3 ? container.parentElement : container;
+        if (elContainer && elContainer.closest('.rich-editor')) {
+          const span = document.createElement('span');
+          const currentEl = sel.anchorNode.nodeType === 3 ? sel.anchorNode.parentElement : sel.anchorNode;
+          const currentSize = parseFloat(window.getComputedStyle(currentEl).fontSize) || fontSize;
+          const newSize = Math.min(32, Math.max(8, currentSize + delta));
+          span.style.fontSize = newSize + 'px';
+          try {
+            range.surroundContents(span);
+          } catch (e) {
+            const frag = range.extractContents();
+            span.appendChild(frag);
+            range.insertNode(span);
+          }
+          document.getElementById('fontSizeVal').textContent = newSize + 'px';
+          saveDraft();
+          return;
+        }
+      }
+
+      // यदि कुछ सिलेक्ट नहीं किया है, तो डिफ़ॉल्ट साइज बदलेगा
       fontSize = Math.min(24, Math.max(9, fontSize + delta));
       applyFormatting();
     }
 
-    function toggleBold() { isBold = !isBold; applyFormatting(); }
-    function toggleUnderline() { isUnderline = !isUnderline; applyFormatting(); }
+    function toggleBold() {
+      const sel = window.getSelection();
+      if (sel && !sel.isCollapsed && sel.anchorNode && (sel.anchorNode.nodeType === 3 ? sel.anchorNode.parentElement : sel.anchorNode).closest('.rich-editor')) {
+        document.execCommand('bold', false, null);
+        saveDraft();
+        return;
+      }
+      isBold = !isBold;
+      RICH_FIELDS.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.style.fontWeight = isBold ? '700' : '400';
+      });
+      applyFormatting();
+    }
+
+    function toggleUnderline() {
+      const sel = window.getSelection();
+      if (sel && !sel.isCollapsed && sel.anchorNode && (sel.anchorNode.nodeType === 3 ? sel.anchorNode.parentElement : sel.anchorNode).closest('.rich-editor')) {
+        document.execCommand('underline', false, null);
+        saveDraft();
+        return;
+      }
+      isUnderline = !isUnderline;
+      RICH_FIELDS.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.style.textDecoration = isUnderline ? 'underline' : 'none';
+      });
+      applyFormatting();
+    }
+
     function toggleJustify() { isJustified = !isJustified; applyFormatting(); }
 
     // Undo History Stack
@@ -934,11 +996,12 @@
     let lastActiveField = null;
     function recordUndo(el) {
       if (!el || !FIELDS.includes(el.id)) return;
+      const val = getFieldContent(el.id);
       if (undoStack.length > 0) {
         const top = undoStack[undoStack.length - 1];
-        if (top.id === el.id && top.value === el.value) return;
+        if (top.id === el.id && top.value === val) return;
       }
-      undoStack.push({ id: el.id, value: el.value });
+      undoStack.push({ id: el.id, value: val });
       if (undoStack.length > 100) undoStack.shift();
     }
 
@@ -950,7 +1013,7 @@
         const prev = undoStack[undoStack.length - 1];
         const el = document.getElementById(prev.id);
         if (el) {
-          el.value = prev.value;
+          setFieldContent(prev.id, prev.value);
           el.focus();
           saveDraft();
           showToast('Undo हो गया!');
@@ -974,14 +1037,14 @@
     // Form Data Helpers
     function getFormData() {
       const data = { fontSize, isBold, isUnderline, isJustified, currentMode };
-      FIELDS.forEach(id => { data[id] = document.getElementById(id).value; });
+      FIELDS.forEach(id => { data[id] = getFieldContent(id); });
       return data;
     }
 
     function setFormData(data) {
       if (!data) return;
       FIELDS.forEach(id => {
-        if (data[id] !== undefined) document.getElementById(id).value = data[id];
+        if (data[id] !== undefined) setFieldContent(id, data[id]);
       });
       if (data.fontSize) fontSize = data.fontSize;
       isBold = !!data.isBold;
@@ -1074,10 +1137,10 @@
     function clearForm() {
       if (!confirm('क्या आप पूरा फॉर्म साफ़ करना चाहते हैं?')) return;
       FIELDS.forEach(id => {
-        if (id === 'off_name') document.getElementById(id).value = 'जांच अधिकारी के नाम';
-        else if (id === 'off_post') document.getElementById(id).value = 'पदनाम';
-        else if (id === 'off_mob') document.getElementById(id).value = 'मोबाइल नम्बर।';
-        else document.getElementById(id).value = '';
+        if (id === 'off_name') setFieldContent(id, 'जांच अधिकारी के नाम');
+        else if (id === 'off_post') setFieldContent(id, 'पदनाम');
+        else if (id === 'off_mob') setFieldContent(id, 'मोबाइल नम्बर।');
+        else setFieldContent(id, '');
       });
       plainPages = 1;
       document.getElementById('plain_report').style.minHeight = '235mm';
@@ -1129,7 +1192,6 @@
             div.style.whiteSpace = 'pre-wrap';
             div.style.wordBreak = 'break-word';
             div.style.overflow = 'visible';
-            div.style.minHeight = el.id === 'field_08' ? '125mm' : (el.id === 'plain_report' ? '220mm' : 'auto');
             div.textContent = el.value || '';
             el.parentNode.replaceChild(div, el);
           });
@@ -1253,6 +1315,7 @@
     // Auto-save & Undo listener
     FIELDS.forEach(id => {
       const el = document.getElementById(id);
+      if (!el) return;
       el.addEventListener('focus', () => {
         lastActiveField = id;
         recordUndo(el);
@@ -1291,7 +1354,7 @@
 
     window.addEventListener('resize', fitPaperToScreen);
     window.addEventListener('load', fitPaperToScreen);
-    document.querySelectorAll('textarea').forEach(el => {
+    document.querySelectorAll('textarea, .rich-editor').forEach(el => {
       el.addEventListener('input', fitPaperToScreen);
     });
 
