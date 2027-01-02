@@ -254,6 +254,10 @@
     }
 
     /* Compact Rows 01 - 07 */
+    .compact-row {
+      height: 1%;
+    }
+
     .compact-row td {
       padding: 3px 6px;
       font-size: 11.5px;
@@ -290,6 +294,12 @@
       overflow: visible;
     }
 
+    #field_07 {
+      height: 28px;
+      min-height: 28px;
+      max-height: 60px;
+    }
+
     /* Row 08: Summary */
     .summary-row td {
       padding: 6px 8px;
@@ -300,14 +310,6 @@
       font-size: 13px;
       margin-bottom: 6px;
       display: block;
-    }
-    .compact-row {
-      height: 1%;
-    }
-    #field_07 {
-      height: 28px;
-      min-height: 28px;
-      max-height: 60px;
     }
 
     #field_08 {
@@ -498,7 +500,7 @@
       color: #ffffff;
     }
 
-    /* Plain Page Report Mode */
+    /* Plain Page Report Mode (Multi-Page Support: 5+ Pages) */
     #plain-section {
       display: none;
     }
@@ -533,11 +535,25 @@
       overflow: visible;
     }
 
-    /* Print Styling (Native A4 PDF Print Preview) */
+    .plain-page-tools {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .page-badge {
+      font-size: 11.5px;
+      color: #1e3a8a;
+      font-weight: 700;
+      align-self: center;
+    }
+
+    /* Print Styling (Multi-Page A4 PDF Print Preview) */
     @media print {
       @page {
         size: A4 portrait;
-        margin: 5mm;
+        margin: 8mm;
       }
 
       body {
@@ -550,7 +566,8 @@
       .ad-slot,
       .site-footer,
       .modal-backdrop,
-      .toast {
+      .toast,
+      .plain-page-tools {
         display: none !important;
       }
 
@@ -567,19 +584,23 @@
 
       #report-paper {
         width: 100% !important;
-        max-height: 285mm !important;
         min-height: auto !important;
+        height: auto !important;
         margin: 0 !important;
         padding: 4mm 6mm !important;
         box-shadow: none !important;
         transform: none !important;
-        page-break-inside: avoid !important;
-        break-inside: avoid !important;
+        page-break-inside: auto !important;
+        break-inside: auto !important;
+      }
+
+      table.igrs-table tr {
+        page-break-inside: avoid;
+        break-inside: avoid;
       }
 
       .compact-row td {
         padding: 2px 5px !important;
-        font-size: 10.5px !important;
         line-height: 1.35 !important;
       }
 
@@ -594,19 +615,10 @@
       #field_08,
       #plain_report {
         overflow: visible !important;
+        height: auto !important;
         line-height: 1.45 !important;
         resize: none !important;
         border-bottom: none !important;
-      }
-
-      #field_08 {
-        min-height: 115mm !important;
-        max-height: 165mm !important;
-      }
-
-      #plain_report {
-        min-height: 235mm !important;
-        max-height: 250mm !important;
       }
     }
   </style>
@@ -639,7 +651,7 @@
     <div class="format-inner">
       <div class="mode-switch">
         <button class="mode-btn active" id="btnModeTable" onclick="setMode('table')">📋 IGRS टेबल</button>
-        <button class="mode-btn" id="btnModePlain" onclick="setMode('plain')">📄 सादा पेज</button>
+        <button class="mode-btn" id="btnModePlain" onclick="setMode('plain')">📄 सादा पेज (5+ पेज)</button>
       </div>
       <span><strong>फॉन्ट:</strong></span>
       <button class="fmt-btn" onclick="changeFontSize(-1)">A-</button>
@@ -724,10 +736,15 @@
       </table>
       </div>
 
-      <!-- Plain Page (सादा पेज) Section -->
+      <!-- Plain Page (सादा पेज) Section - 5+ Pages Support -->
       <div id="plain-section">
+        <div class="plain-page-tools">
+          <span class="page-badge" id="plainPageCount">अनुमानित पेज: 1 / 5+</span>
+          <button type="button" class="fmt-btn" onclick="expandPlainPages(1)">+ 1 पेज बढ़ाएँ</button>
+          <button type="button" class="fmt-btn" onclick="setPlainPages(5)">5 पेज सेट करें</button>
+        </div>
         <input type="text" id="plain_title" placeholder="रिपोर्ट का शीर्षक लिखें (जैसे: आख्या / प्रार्थना पत्र / जांच रिपोर्ट)" />
-        <textarea id="plain_report" rows="28" placeholder="यहाँ सादे पेज पर अपनी पूरी रिपोर्ट टाइप करें..."></textarea>
+        <textarea id="plain_report" rows="28" placeholder="यहाँ सादे पेज पर अपनी पूरी रिपोर्ट (1 से 5 या अधिक पेज तक) टाइप करें..."></textarea>
       </div>
 
       <div class="report-footer">
@@ -823,6 +840,30 @@
     let isUnderline = false;
     let isJustified = false;
     let currentMode = 'table';
+    let plainPages = 1;
+
+    function updatePlainPageBadge() {
+      const el = document.getElementById('plain_report');
+      const badge = document.getElementById('plainPageCount');
+      if (!el || !badge) return;
+      const estimated = Math.max(plainPages, Math.ceil((el.scrollHeight || 900) / 900));
+      badge.textContent = `अनुमानित पेज: ${estimated} (5+ सपोर्ट)`;
+    }
+
+    function setPlainPages(count) {
+      plainPages = Math.max(1, Math.min(10, count));
+      const el = document.getElementById('plain_report');
+      if (el) {
+        el.style.minHeight = (plainPages * 235) + 'mm';
+        updatePlainPageBadge();
+        setTimeout(fitPaperToScreen, 50);
+        showToast(`${plainPages} पेज का स्पेस सेट हो गया!`);
+      }
+    }
+
+    function expandPlainPages(add) {
+      setPlainPages(plainPages + add);
+    }
 
     function setMode(mode) {
       currentMode = mode;
@@ -831,9 +872,11 @@
       document.getElementById('plain-section').style.display = isPlain ? 'block' : 'none';
       document.getElementById('btnModeTable').classList.toggle('active', !isPlain);
       document.getElementById('btnModePlain').classList.toggle('active', isPlain);
+      if (isPlain) updatePlainPageBadge();
       saveDraft();
       setTimeout(fitPaperToScreen, 50);
     }
+
     const STORAGE_KEY_DRAFT = 'igrs_draft_v2';
     const STORAGE_KEY_REPORTS = 'igrs_saved_reports_v2';
 
@@ -847,8 +890,22 @@
     function openModal(id) { document.getElementById(id).classList.add('open'); }
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
-    // Formatting Controls
+    // Formatting Controls (Columns 01-07, 08 & Plain Page)
     function applyFormatting() {
+      const compactIds = ['field_01', 'field_02', 'field_03', 'field_04', 'field_05', 'field_06', 'field_07'];
+      const compactSize = Math.max(8, fontSize - 1.5);
+
+      compactIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.style.fontSize = compactSize + 'px';
+        }
+      });
+
+      document.querySelectorAll('.compact-row td').forEach(td => {
+        td.style.fontSize = compactSize + 'px';
+      });
+
       ['field_08', 'plain_report'].forEach(id => {
         const el = document.getElementById(id);
         if (el) {
@@ -858,6 +915,7 @@
           el.style.textAlign = isJustified ? 'justify' : 'left';
         }
       });
+
       document.getElementById('fontSizeVal').textContent = fontSize + 'px';
       document.getElementById('btnBold').classList.toggle('active', isBold);
       document.getElementById('btnUnderline').classList.toggle('active', isUnderline);
@@ -1024,6 +1082,9 @@
         else if (id === 'off_mob') document.getElementById(id).value = 'मोबाइल नम्बर।';
         else document.getElementById(id).value = '';
       });
+      plainPages = 1;
+      document.getElementById('plain_report').style.minHeight = '235mm';
+      updatePlainPageBadge();
       saveDraft();
       showToast('फॉर्म साफ़ कर दिया गया।');
     }
@@ -1053,6 +1114,9 @@
             clonedScaler.style.width = 'auto';
             clonedScaler.style.height = 'auto';
           }
+          const pageTools = clonedPaper.querySelector('.plain-page-tools');
+          if (pageTools) pageTools.style.display = 'none';
+
           const inputs = clonedPaper.querySelectorAll('input, textarea');
           inputs.forEach(el => {
             const div = clonedDoc.createElement('div');
@@ -1076,22 +1140,40 @@
       });
     }
 
+    // Multi-Page PDF Export (Supports 5+ A4 Pages)
     async function generateExportBlob(format) {
-      showToast(format === 'pdf' ? 'PDF बन रही है...' : 'JPG इमेज बन रही है...');
+      showToast(format === 'pdf' ? 'मल्टी-पेज PDF बन रही है...' : 'JPG इमेज बन रही है...');
       const canvas = await capturePaperCanvas();
+      const ref = (document.getElementById('ref_no').value || '').trim().replace(/[^a-zA-Z0-9\u0900-\u097F_-]/g, '_');
+      const baseName = ref ? `IGRS_Janch_Aakhya_${ref}` : `IGRS_Janch_Aakhya_${Date.now()}`;
+
       if (format === 'jpg') {
         return new Promise(resolve => {
-          canvas.toBlob(blob => resolve({ blob, filename: 'IGRS_Report.jpg', mime: 'image/jpeg' }), 'image/jpeg', 0.95);
+          canvas.toBlob(blob => resolve({ blob, filename: baseName + '.jpg', mime: 'image/jpeg' }), 'image/jpeg', 0.95);
         });
       } else {
         const imgData = canvas.toDataURL('image/jpeg', 0.95);
         const { jsPDF } = window.jspdf;
         const pdf = new jsPDF('p', 'mm', 'a4');
-        const pdfW = pdf.internal.pageSize.getWidth();
-        const pdfH = (canvas.height * pdfW) / canvas.width;
-        pdf.addImage(imgData, 'JPEG', 0, 0, pdfW, Math.min(pdfH, pdf.internal.pageSize.getHeight()));
+        const pageWidth = pdf.internal.pageSize.getWidth();
+        const pageHeight = pdf.internal.pageSize.getHeight();
+        const imgHeight = (canvas.height * pageWidth) / canvas.width;
+
+        let heightLeft = imgHeight;
+        let position = 0;
+
+        pdf.addImage(imgData, 'JPEG', 0, position, pageWidth, imgHeight);
+        heightLeft -= pageHeight;
+
+        while (heightLeft > 0) {
+          position = heightLeft - imgHeight;
+          pdf.addPage();
+          pdf.addImage(imgData, 'JPEG', 0, position, pageWidth, imgHeight);
+          heightLeft -= pageHeight;
+        }
+
         const blob = pdf.output('blob');
-        return { blob, filename: 'IGRS_Report.pdf', mime: 'application/pdf' };
+        return { blob, filename: baseName + '.pdf', mime: 'application/pdf' };
       }
     }
 
@@ -1138,7 +1220,6 @@
         } catch (err) {}
       }
 
-      // Fallback: download file & open WhatsApp / Gmail
       triggerDownload(blob, filename);
       const refText = encodeURIComponent('IGRS जांच आख्या (' + (document.getElementById('ref_no').value || '') + ')');
       if (target === 'whatsapp') {
@@ -1182,6 +1263,7 @@
       el.addEventListener('input', () => {
         lastActiveField = id;
         recordUndo(el);
+        if (id === 'plain_report') updatePlainPageBadge();
         saveDraft();
       });
     });
@@ -1218,6 +1300,7 @@
 
     loadDraft();
     updateSavedCount();
+    updatePlainPageBadge();
     setTimeout(fitPaperToScreen, 100);
   </script>
 </body>
