@@ -35,6 +35,7 @@
       background-color: #f3f4f6;
       color: #111827;
       padding-bottom: 40px;
+      overflow-anchor: none;
     }
 
     /* Top Control Toolbar */
@@ -657,9 +658,9 @@
         <button class="mode-btn" id="btnModePlain" onclick="setMode('plain')">📄 सादा पेज (5+ पेज)</button>
       </div>
       <span><strong>फॉन्ट:</strong></span>
-      <button class="fmt-btn" type="button" onmousedown="event.preventDefault()" onclick="changeFontSize(-1)">A-</button>
+      <button class="fmt-btn" type="button" tabindex="-1" onpointerdown="event.preventDefault(); changeFontSize(-1);">A-</button>
       <span id="fontSizeVal">13px</span>
-      <button class="fmt-btn" type="button" onmousedown="event.preventDefault()" onclick="changeFontSize(1)">A+</button>
+      <button class="fmt-btn" type="button" tabindex="-1" onpointerdown="event.preventDefault(); changeFontSize(1);">A+</button>
       <button class="fmt-btn" id="btnBold" onmousedown="event.preventDefault()" onclick="toggleBold()"><strong>B</strong></button>
       <button class="fmt-btn" id="btnUnderline" onmousedown="event.preventDefault()" onclick="toggleUnderline()"><u>U</u></button>
       <button class="fmt-btn" id="btnJustify" type="button" onmousedown="event.preventDefault()" onclick="toggleJustify()" title="Justify (Ctrl+J)" aria-label="Justify">
@@ -978,7 +979,8 @@
 
           document.getElementById('fontSizeVal').textContent = newSize + 'px';
           saveDraft();
-          setTimeout(() => window.scrollTo({ top: scrollY, behavior: 'instant' }), 0);
+          window.scrollTo(0, scrollY);
+          requestAnimationFrame(() => window.scrollTo(0, scrollY));
           return;
         }
       }
@@ -986,7 +988,8 @@
       // अगर कुछ सिलेक्ट नहीं है, तो डिफ़ॉल्ट साइज बदलेगा
       fontSize = Math.min(24, Math.max(9, fontSize + delta));
       applyFormatting();
-      setTimeout(() => window.scrollTo({ top: scrollY, behavior: 'instant' }), 0);
+      window.scrollTo(0, scrollY);
+      requestAnimationFrame(() => window.scrollTo(0, scrollY));
     }
 
     function toggleBold() {
