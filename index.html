@@ -296,7 +296,10 @@
       color: #000000;
       white-space: pre-wrap;
       word-wrap: break-word;
+      overflow-wrap: break-word;
       overflow: visible;
+      -webkit-user-select: text;
+      user-select: text;
     }
 
     .compact-rich {
@@ -941,21 +944,22 @@
       saveDraft();
     }
 
-    // केवल सिलेक्ट किए गए टेक्स्ट का साइज घटाएँ/बढ़ाएँ (बिना पेज जंप किए)
+    // कॉलम 01–08 व सादा पेज में केवल सिलेक्ट किए गए टेक्स्ट का साइज बदलें
     function changeFontSize(delta) {
       const scrollY = window.scrollY;
       const sel = window.getSelection();
 
       if (sel && !sel.isCollapsed && sel.rangeCount > 0) {
         const range = sel.getRangeAt(0);
-        const container = range.commonAncestorContainer;
-        const elContainer = container.nodeType === 3 ? container.parentElement : container;
+        const node = range.commonAncestorContainer;
+        const elContainer = node.nodeType === 3 ? node.parentElement : node;
 
         if (elContainer && elContainer.closest('.rich-editor')) {
-          const span = document.createElement('span');
           const currentEl = sel.anchorNode.nodeType === 3 ? sel.anchorNode.parentElement : sel.anchorNode;
           const currentSize = parseFloat(window.getComputedStyle(currentEl).fontSize) || fontSize;
           const newSize = Math.min(32, Math.max(8, currentSize + delta));
+
+          const span = document.createElement('span');
           span.style.fontSize = newSize + 'px';
 
           try {
@@ -966,7 +970,7 @@
             range.insertNode(span);
           }
 
-          // नया सिलेक्शन बनाए रखें ताकि दोबारा A+/A- दबा सकें
+          // सिलेक्शन बनाए रखें ताकि लगातार A+/A- दबा सकें
           const newRange = document.createRange();
           newRange.selectNodeContents(span);
           sel.removeAllRanges();
@@ -974,15 +978,15 @@
 
           document.getElementById('fontSizeVal').textContent = newSize + 'px';
           saveDraft();
-          window.scrollTo({ top: scrollY, behavior: 'instant' });
+          setTimeout(() => window.scrollTo({ top: scrollY, behavior: 'instant' }), 0);
           return;
         }
       }
 
-      // यदि कुछ सिलेक्ट नहीं है तो डिफ़ॉल्ट साइज बदलेगा
+      // अगर कुछ सिलेक्ट नहीं है, तो डिफ़ॉल्ट साइज बदलेगा
       fontSize = Math.min(24, Math.max(9, fontSize + delta));
       applyFormatting();
-      window.scrollTo({ top: scrollY, behavior: 'instant' });
+      setTimeout(() => window.scrollTo({ top: scrollY, behavior: 'instant' }), 0);
     }
 
     function toggleBold() {
