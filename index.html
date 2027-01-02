@@ -1096,4 +1096,318 @@
     function loadDraft() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY_DRAFT);
-        if (raw) setForm
+        if (raw) setFormData(JSON.parse(raw));
+      } catch (e) {}
+    }
+
+    // Save up to 150 reports
+    function getReports() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY_REPORTS) || '[]');
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function updateSavedCount() {
+      document.getElementById('savedCount').textContent = getReports().length;
+    }
+
+    function saveReport() {
+      const list = getReports();
+      const data = getFormData();
+      const title = (currentMode === 'plain' ? data.plain_title : data.ref_no) || (document.getElementById('field_01').innerText || '') || ('रिपोर्ट #' + (list.length + 1));
+      list.unshift({
+        id: Date.now(),
+        title: title.slice(0, 40),
+        date: new Date().toLocaleString('hi-IN'),
+        data
+      });
+      if (list.length > 150) list.pop();
+      localStorage.setItem(STORAGE_KEY_REPORTS, JSON.stringify(list));
+      updateSavedCount();
+      showToast('रिपोर्ट सफलतापूर्वक सेव हो गई!');
+    }
+
+    function openSavedModal() {
+      const list = getReports();
+      const container = document.getElementById('savedList');
+      if (list.length === 0) {
+        container.innerHTML = '<p style="color:#6b7280;font-size:13px;">अभी कोई रिपोर्ट सेव नहीं है।</p>';
+      } else {
+        container.innerHTML = list.map(item => `
+          <div class="report-list-item">
+            <div>
+              <strong>${item.title}</strong><br/>
+              <small style="color:#6b7280;">${item.date}</small>
+            </div>
+            <div class="btn-group">
+              <button class="btn btn-primary" onclick="loadReport(${item.id})">खोलें</button>
+              <button class="btn btn-danger" onclick="deleteReport(${item.id})">हटाएँ</button>
+            </div>
+          </div>
+        `).join('');
+      }
+      openModal('savedModal');
+    }
+
+    function loadReport(id) {
+      const item = getReports().find(r => r.id === id);
+      if (item) {
+        setFormData(item.data);
+        closeModal('savedModal');
+        showToast('रिपोर्ट लोड हो गई!');
+      }
+    }
+
+    function deleteReport(id) {
+      const list = getReports().filter(r => r.id !== id);
+      localStorage.setItem(STORAGE_KEY_REPORTS, JSON.stringify(list));
+      updateSavedCount();
+      openSavedModal();
+    }
+
+    function clearForm() {
+      if (!confirm('क्या आप पूरा फॉर्म साफ़ करना चाहते हैं?')) return;
+      FIELDS.forEach(id => {
+        if (id === 'off_name') setFieldContent(id, 'जांच अधिकारी के नाम');
+        else if (id === 'off_post') setFieldContent(id, 'पदनाम');
+        else if (id === 'off_mob') setFieldContent(id, 'मोबाइल नम्बर।');
+        else setFieldContent(id, '');
+      });
+      plainPages = 1;
+      document.getElementById('plain_report').style.minHeight = '235mm';
+      updatePlainPageBadge();
+      saveDraft();
+      showToast('फॉर्म साफ़ कर दिया गया।');
+    }
+
+    // Native Browser Print Preview (window.print)
+    function printPDF() {
+      try {
+        window.print();
+      } catch (e) {
+        showToast('प्रिंट प्रीव्यू उपलब्ध नहीं है, कृपया PDF डाउनलोड चुनें।');
+      }
+    }
+
+    // Canvas Export with Devanagari Matra-Clipping Fix
+    async function capturePaperCanvas() {
+      const paper = document.getElementById('report-paper');
+      return await html2canvas(paper, {
+        scale: 2,
+        useCORS: true,
+        backgroundColor: '#ffffff',
+        onclone: (clonedDoc) => {
+          const clonedPaper = clonedDoc.getElementById('report-paper');
+          clonedPaper.style.boxShadow = 'none';
+          clonedPaper.style.transform = 'none';
+          const clonedScaler = clonedDoc.getElementById('paper-scaler');
+          if (clonedScaler) {
+            clonedScaler.style.width = 'auto';
+            clonedScaler.style.height = 'auto';
+          }
+          const pageTools = clonedPaper.querySelector('.plain-page-tools');
+          if (pageTools) pageTools.style.display = 'none';
+
+          const inputs = clonedPaper.querySelectorAll('input, textarea');
+          inputs.forEach(el => {
+            const div = clonedDoc.createElement('div');
+            const cs = window.getComputedStyle(el);
+            div.style.fontFamily = cs.fontFamily;
+            div.style.fontSize = cs.fontSize;
+            div.style.fontWeight = cs.fontWeight;
+            div.style.textDecoration = cs.textDecoration;
+            div.style.textAlign = cs.textAlign;
+            div.style.color = '#000000';
+            div.style.lineHeight = '1.65';
+            div.style.padding = '3px 4px';
+            div.style.whiteSpace = 'pre-wrap';
+            div.style.wordBreak = 'break-word';
+            div.style.overflow = 'visible';
+            div.textContent = el.value || '';
+            el.parentNode.replaceChild(div, el);
+          });
+        }
+      });
+    }
+
+    // Multi-Page PDF Export (Supports 5+ A4 Pages)
+    async function generateExportBlob(format) {
+      showToast(format === 'pdf' ? 'मल्टी-पेज PDF बन रही है...' : 'JPG इमेज बन रही है...');
+      const canvas = await capturePaperCanvas();
+      const ref = (document.getElementById('ref_no').value || '').trim().replace(/[^a-zA-Z0-9\u0900-\u097F_-]/g, '_');
+      const baseName = ref ? `IGRS_Janch_Aakhya_${ref}` : `IGRS_Janch_Aakhya_${Date.now()}`;
+
+      if (format === 'jpg') {
+        return new Promise(resolve => {
+          canvas.toBlob(blob => resolve({ blob, filename: baseName + '.jpg', mime: 'image/jpeg' }), 'image/jpeg', 0.95);
+        });
+      } else {
+        const imgData = canvas.toDataURL('image/jpeg', 0.95);
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF('p', 'mm', 'a4');
+        const pageWidth = pdf.internal.pageSize.getWidth();
+        const pageHeight = pdf.internal.pageSize.getHeight();
+        const imgHeight = (canvas.height * pageWidth) / canvas.width;
+
+        let heightLeft = imgHeight;
+        let position = 0;
+
+        pdf.addImage(imgData, 'JPEG', 0, position, pageWidth, imgHeight);
+        heightLeft -= pageHeight;
+
+        while (heightLeft > 0) {
+          position = heightLeft - imgHeight;
+          pdf.addPage();
+          pdf.addImage(imgData, 'JPEG', 0, position, pageWidth, imgHeight);
+          heightLeft -= pageHeight;
+        }
+
+        const blob = pdf.output('blob');
+        return { blob, filename: baseName + '.pdf', mime: 'application/pdf' };
+      }
+    }
+
+    async function downloadDirectPDF() {
+      const { blob, filename } = await generateExportBlob('pdf');
+      triggerDownload(blob, filename);
+      showToast('PDF डाउनलोड हो गई!');
+    }
+
+    function triggerDownload(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function openShareModal() { openModal('shareModal'); }
+
+    async function handleShare(target) {
+      const fmt = document.querySelector('input[name="exportFmt"]:checked').value;
+      const { blob, filename, mime } = await generateExportBlob(fmt);
+      const file = new File([blob], filename, { type: mime });
+
+      if (target === 'download') {
+        triggerDownload(blob, filename);
+        closeModal('shareModal');
+        showToast(filename + ' डाउनलोड हो गई!');
+        return;
+      }
+
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({
+            files: [file],
+            title: 'IGRS जांच आख्या',
+            text: 'IGRS जांच आख्या रिपोर्ट संलग्न है।'
+          });
+          closeModal('shareModal');
+          return;
+        } catch (err) {}
+      }
+
+      triggerDownload(blob, filename);
+      const refText = encodeURIComponent('IGRS जांच आख्या (' + (document.getElementById('ref_no').value || '') + ')');
+      if (target === 'whatsapp') {
+        window.open('https://wa.me/?text=' + refText, '_blank');
+      } else if (target === 'gmail') {
+        window.open('https://mail.google.com/mail/?view=cm&su=' + refText, '_blank');
+      }
+      closeModal('shareModal');
+      showToast('फाइल डाउनलोड हुई, अब अटैच करके भेजें।');
+    }
+
+    function openInfoModal(type) {
+      const title = document.getElementById('infoTitle');
+      const body = document.getElementById('infoBody');
+      if (type === 'about') {
+        title.textContent = 'About Us';
+        body.textContent = 'यह ऐप उत्तर प्रदेश IGRS जांच आख्या को मोबाइल व कंप्यूटर पर आसानी से टाइप करने, सेव करने और PDF/JPG में शेयर करने के लिए बनाया गया है। (App By: Rashid Mansoori)';
+      } else if (type === 'privacy') {
+        title.textContent = 'Privacy Policy';
+        body.textContent = 'आपकी टाइप की गई सभी रिपोर्ट्स और जानकारी केवल आपके अपने डिवाइस (ब्राउज़र localStorage) में सुरक्षित रहती हैं। किसी भी बाहरी सर्वर पर डेटा नहीं भेजा जाता।';
+      } else {
+        title.textContent = 'Contact Us';
+        body.innerHTML = `
+          <div style="text-align:center; padding:8px 0;">
+            <img src="photo.png" alt="Rashid Mansoori" style="width:90px; height:90px; border-radius:50%; object-fit:cover; border:3px solid #1e3a8a; margin-bottom:10px;" />
+            <div style="font-weight:700; font-size:15px; color:#1e3a8a;">Rashid Mansoori</div>
+            <div style="margin-top:4px;">संपर्क या सुझाव के लिए मोबाइल नम्बर: <strong>8090272648</strong></div>
+            <div style="margin-top:4px;">ईमेल: <a href="mailto:rm7475@gmail.com" style="color:#1e3a8a; font-weight:600; text-decoration:none;">rm7475@gmail.com</a></div>
+          </div>
+        `;
+      }
+      openModal('infoModal');
+    }
+
+    // Auto-save & Undo listener
+    FIELDS.forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('focus', () => {
+        lastActiveField = id;
+        recordUndo(el);
+      });
+      el.addEventListener('input', () => {
+        lastActiveField = id;
+        recordUndo(el);
+        if (id === 'plain_report') updatePlainPageBadge();
+        saveDraft();
+      });
+    });
+
+    // Auto-fit A4 paper to mobile screen width (Jump-Free)
+    let lastWrapperWidth = 0;
+    function fitPaperToScreen(force = false) {
+      const wrapper = document.querySelector('.page-wrapper');
+      const scaler = document.getElementById('paper-scaler');
+      const paper = document.getElementById('report-paper');
+      if (!wrapper || !scaler || !paper) return;
+
+      const scrollY = window.scrollY;
+      const availableWidth = wrapper.clientWidth - 12;
+
+      // अगर चौड़ाई नहीं बदली है और force नहीं है, तो स्केल मत छेड़ें (जंप रुकेगा)
+      if (!force && availableWidth === lastWrapperWidth) {
+        const currentScale = availableWidth < 794 ? (availableWidth / 794) : 1;
+        scaler.style.height = `${paper.offsetHeight * currentScale}px`;
+        return;
+      }
+      lastWrapperWidth = availableWidth;
+
+      paper.style.transform = 'none';
+      const paperWidth = paper.offsetWidth;
+      const paperHeight = paper.offsetHeight;
+
+      if (availableWidth < paperWidth) {
+        const scale = availableWidth / paperWidth;
+        paper.style.transform = `scale(${scale})`;
+        scaler.style.width = `${paperWidth * scale}px`;
+        scaler.style.height = `${paperHeight * scale}px`;
+      } else {
+        paper.style.transform = 'none';
+        scaler.style.width = `${paperWidth}px`;
+        scaler.style.height = 'auto';
+      }
+      window.scrollTo(0, scrollY);
+    }
+
+    window.addEventListener('resize', () => fitPaperToScreen(false));
+    window.addEventListener('load', () => fitPaperToScreen(true));
+    document.querySelectorAll('.rich-editor').forEach(el => {
+      el.addEventListener('input', () => fitPaperToScreen(false));
+    });
+
+    loadDraft();
+    updateSavedCount();
+    updatePlainPageBadge();
+    setTimeout(() => fitPaperToScreen(true), 100);
+  </script>
+</body>
+</html>
