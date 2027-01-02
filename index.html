@@ -946,8 +946,7 @@
     }
 
     // कॉलम 01–08 व सादा पेज में केवल सिलेक्ट किए गए टेक्स्ट का साइज बदलें
-    {
- 
+    function changeFontSize(delta) {
       const sel = window.getSelection();
 
       if (sel && !sel.isCollapsed && sel.rangeCount > 0) {
@@ -971,16 +970,8 @@
             range.insertNode(span);
           }
 
-          // सिलेक्शन बनाए रखें ताकि लगातार A+/A- दबा सकें
-          const newRange = document.createRange();
-          newRange.selectNodeContents(span);
-          sel.removeAllRanges();
-          sel.addRange(newRange);
-
           document.getElementById('fontSizeVal').textContent = newSize + 'px';
           saveDraft();
-          window.scrollTo(0, scrollY);
-          requestAnimationFrame(() => window.scrollTo(0, scrollY));
           return;
         }
       }
@@ -988,8 +979,6 @@
       // अगर कुछ सिलेक्ट नहीं है, तो डिफ़ॉल्ट साइज बदलेगा
       fontSize = Math.min(24, Math.max(9, fontSize + delta));
       applyFormatting();
-      window.scrollTo(0, scrollY);
-      requestAnimationFrame(() => window.scrollTo(0, scrollY));
     }
 
     function toggleBold() {
@@ -1370,7 +1359,6 @@
       const paper = document.getElementById('report-paper');
       if (!wrapper || !scaler || !paper) return;
 
-      const scrollY = window.scrollY;
       const availableWidth = wrapper.clientWidth - 12;
 
       // अगर चौड़ाई नहीं बदली है और force नहीं है, तो स्केल मत छेड़ें (जंप रुकेगा)
@@ -1395,7 +1383,6 @@
         scaler.style.width = `${paperWidth}px`;
         scaler.style.height = 'auto';
       }
-      window.scrollTo(0, scrollY);
     }
 
     window.addEventListener('resize', () => fitPaperToScreen(false));
